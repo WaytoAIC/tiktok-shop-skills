@@ -1,0 +1,27 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install imageio-ffmpeg
+      - run: python test.py
+      - name: install and remove
+        run: |
+          python install.py --dest skills-test
+          python -c "import pathlib; n = len(list(pathlib.Path('skills-test').glob('*/SKILL.md'))); print(n); assert n == 26"
+          python install.py --dest skills-test --remove
+          python -c "import pathlib; assert not list(pathlib.Path('skills-test').iterdir()); assert len([p for p in pathlib.Path('.').rglob('SKILL.md')]) == 26"

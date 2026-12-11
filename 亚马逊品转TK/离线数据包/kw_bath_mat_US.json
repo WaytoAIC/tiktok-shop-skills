@@ -1,0 +1,261 @@
+{
+ "说明": "自编样例，数字和文字都不是真的，只用来试流程",
+ "list": [
+  {
+   "product": {
+    "product_id": "9000000000001",
+    "title": "Thin Quick Dry Bath Mat Rubber Backing (sample)",
+    "floor_price": 9.9,
+    "ceiling_price": 9.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 210,
+    "last_28d_units_sold": 820,
+    "last_90d_units_sold": 2460,
+    "total_units_sold": 4920
+   },
+   "distribution_summary": {
+    "linked_video_count": 240,
+    "linked_creator_count": 60
+   },
+   "shop": {
+    "shop_name": "Sample Shop 1"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000002",
+    "title": "Low Profile Diatomite Bath Mat (sample)",
+    "floor_price": 11.5,
+    "ceiling_price": 11.5,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 95,
+    "last_28d_units_sold": 410,
+    "last_90d_units_sold": 1230,
+    "total_units_sold": 2460
+   },
+   "distribution_summary": {
+    "linked_video_count": 130,
+    "linked_creator_count": 45
+   },
+   "shop": {
+    "shop_name": "Sample Shop 2"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000003",
+    "title": "Suction Cup Tub Mat with Drain Holes (sample)",
+    "floor_price": 12.9,
+    "ceiling_price": 12.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 70,
+    "last_28d_units_sold": 350,
+    "last_90d_units_sold": 1050,
+    "total_units_sold": 2100
+   },
+   "distribution_summary": {
+    "linked_video_count": 88,
+    "linked_creator_count": 30
+   },
+   "shop": {
+    "shop_name": "Sample Shop 3"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000004",
+    "title": "Foot Scrubber Mat for Shower (sample)",
+    "floor_price": 10.9,
+    "ceiling_price": 10.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 150,
+    "last_28d_units_sold": 600,
+    "last_90d_units_sold": 1800,
+    "total_units_sold": 3600
+   },
+   "distribution_summary": {
+    "linked_video_count": 310,
+    "linked_creator_count": 120
+   },
+   "shop": {
+    "shop_name": "Sample Shop 4"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000005",
+    "title": "Hard Stone Bath Mat Board (sample)",
+    "floor_price": 21.9,
+    "ceiling_price": 21.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 60,
+    "last_28d_units_sold": 260,
+    "last_90d_units_sold": 780,
+    "total_units_sold": 1560
+   },
+   "distribution_summary": {
+    "linked_video_count": 190,
+    "linked_creator_count": 66
+   },
+   "shop": {
+    "shop_name": "Sample Shop 5"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000006",
+    "title": "Bathroom Decor Set with Curtain (sample)",
+    "floor_price": 32.0,
+    "ceiling_price": 32.0,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 30,
+    "last_28d_units_sold": 140,
+    "last_90d_units_sold": 420,
+    "total_units_sold": 840
+   },
+   "distribution_summary": {
+    "linked_video_count": 40,
+    "linked_creator_count": 12
+   },
+   "shop": {
+    "shop_name": "Sample Shop 6"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000007",
+    "title": "Waffle Cotton Bath Mat (sample)",
+    "floor_price": 14.5,
+    "ceiling_price": 14.5,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 44,
+    "last_28d_units_sold": 190,
+    "last_90d_units_sold": 570,
+    "total_units_sold": 1140
+   },
+   "distribution_summary": {
+    "linked_video_count": 75,
+    "linked_creator_count": 25
+   },
+   "shop": {
+    "shop_name": "Sample Shop 7"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000008",
+    "title": "Soft Bathroom Mat (sample)",
+    "floor_price": 13.0,
+    "ceiling_price": 13.0,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 20,
+    "last_28d_units_sold": 90,
+    "last_90d_units_sold": 270,
+    "total_units_sold": 540
+   },
+   "distribution_summary": {
+    "linked_video_count": 10,
+    "linked_creator_count": 4
+   },
+   "shop": {
+    "shop_name": "Sample Shop 8"
+   }
+  }
+ ]
+}

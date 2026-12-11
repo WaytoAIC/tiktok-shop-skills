@@ -1,0 +1,57 @@
+{
+  "品名": "灰地垫",
+  "原图": "原图.jpg",
+  "不能变的": "单张薄款圆角长方形地垫，深炭灰中心，环绕浅灰宽边，正面细哑光颗粒纹，右下角卷起露出黑色点纹底面。",
+  "图": [
+    {
+      "文件": "白底主图.jpg",
+      "用途": "白底主图",
+      "提示词": "Use the attached photo as the exact product. Keep its color, shape, border, texture and proportions unchanged. Preserve the single thin rounded rectangular mat, charcoal dark gray center, continuous light gray broad border, fine matte grain, and the front-right lifted corner revealing a black dotted underside. Match the original product perspective, silhouette, border widths, and curl exactly. Create a square ecommerce hero image: pure white background, product fills about 85% of the frame, soft even light, no props. Replace the tile backdrop with pure white, center the complete mat with generous margins, retain only a faint natural contact shadow beneath the lifted corner. No text, no logo, no watermark, no extra items in the package.",
+      "颜色": "一样",
+      "形状和比例": "一样",
+      "边和纹理": "细微差别",
+      "多出来或少掉的东西": "商品件数无变化。正面细颗粒略呈细波纹，黑色底面点纹略规整。",
+      "重出过几次": 0
+    },
+    {
+      "文件": "场景图.jpg",
+      "用途": "场景图",
+      "提示词": "Use the attached photo as the exact product. Keep its color, shape, border, texture and proportions unchanged. Preserve the single thin rounded rectangular mat, charcoal dark gray center, continuous light gray broad border, fine matte grain, and the front-right lifted corner revealing a black dotted underside. Match the original product perspective, silhouette, border widths, and curl exactly. Create a square realistic bathroom lifestyle photo with soft neutral daylight, a light warm gray tiled floor, a pale oak vanity in the background and a white hand towel hanging from its handle as an everyday scale reference. Keep the mat centered in the foreground and fully visible, at the exact same camera angle and with the same front-right curled corner as the reference. The vanity and towel are clearly background fixtures. No text, no logo, no watermark, no extra items in the package.",
+      "颜色": "一样",
+      "形状和比例": "一样",
+      "边和纹理": "细微差别",
+      "多出来或少掉的东西": "商品件数无变化。洗手台和挂巾为背景。正面细颗粒略呈细波纹，黑色底面点纹略规整。",
+      "重出过几次": 0
+    },
+    {
+      "文件": "场景图_淋浴间门口.jpg",
+      "用途": "场景图",
+      "提示词": "Use the attached photo as the exact product. Keep its color, shape, border, texture and proportions unchanged. Create a square photorealistic product lifestyle image. Show the single bath mat lying flat, whole mat in view, on pale warm-gray porcelain tiles on the DRY bathroom side immediately outside the entrance to a walk-in shower with clear frameless glass. Its long edge runs parallel to the shower threshold. Camera from elevated three-quarter angle, soft neutral daylight. Shower door frame and threshold clearly establish placement; a shower, no bathtub. Preserve the charcoal-gray fine-grain center, broad light-gray uniform border, rounded four corners and original rectangular footprint. No added seam, marble pattern, or extra mat. No feet, puddles, steam, text, logo, watermark or extra items in the package.",
+      "颜色": "一样",
+      "形状和比例": "一样",
+      "边和纹理": "细微差别",
+      "多出来或少掉的东西": "地垫平铺在淋浴间门外的瓷砖上，背面未展示。表面细纹有轻微变化。",
+      "重出过几次": 0
+    },
+    {
+      "文件": "大小参照图.jpg",
+      "用途": "大小参照图",
+      "提示词": "Use the attached photo as the exact product. Keep its color, shape, border, texture and proportions unchanged. Square overhead photorealistic flat lay on neutral light-gray bathroom tiles in soft neutral daylight. Lay the single rectangular mat flat with all four corners fully visible, retaining the same long-to-short-side proportions. Put one ordinary adult-sized pair of plain muted off-white bathroom slippers on the tile beside a short edge of the mat, both slippers entirely off the mat with a visible gap, as everyday context only. The slippers are props and should not look like a set sold with the mat. Preserve the fine-textured dark charcoal center, uniform broad plain light-gray border, rounded corners and low-profile edges. Avoid changing the product's colors, footprint or texture. No numbers, ruler, dimensional marks, text, logo, watermark, other props or extra items in the package.",
+      "颜色": "一样",
+      "形状和比例": "一样",
+      "边和纹理": "细微差别",
+      "多出来或少掉的东西": "地垫旁有一双白色拖鞋作为道具。地垫平铺，背面未展示，边框颗粒略有变化。比例为示意。",
+      "重出过几次": 0
+    },
+    {
+      "文件": "细节图.jpg",
+      "用途": "细节图",
+      "提示词": "Use the attached photo as the exact product. Keep its color, shape, border, texture and proportions unchanged. Make a square product detail photograph by moving the camera closer to the existing lifted front-right corner, at almost the same viewpoint. It is the SAME corner with the SAME low natural curl, revealing the black underside with fine, shallow, closely spaced dots. Keep the continuous light gray border, the adjacent charcoal center fabric, and a portion of the same neutral matte tile. Frame tight enough for the lifted corner and underside texture to be the clear focus, with the rest of the mat naturally extending beyond the frame to the upper left. Neutral soft light and a realistic soft shadow below the curl. Do not lift a different corner, add thickness, expose invented layers, add a seam or change the fine dot pattern to hexagons or raised suction cups. No hands, measurement tools, numbers, text, logo, watermark or extra items in the package.",
+      "颜色": "一样",
+      "形状和比例": "看不清",
+      "边和纹理": "细微差别",
+      "多出来或少掉的东西": "同一侧卷角的局部特写，整张地垫轮廓在画面外。底面点纹更分明，点距有轻微差异。",
+      "重出过几次": 0
+    }
+  ]
+}

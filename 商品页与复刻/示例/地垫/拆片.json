@@ -1,0 +1,62 @@
+[
+ {
+  "起": 0.0,
+  "止": 2.8,
+  "画面": "未看片",
+  "原话": "I bought the wrong bath mat twice, so learn from me.",
+  "中文": "我买错过两次浴室地垫，别学我",
+  "作用": "钩子",
+  "留下": "第一句先说踩坑，让人想听是什么坑",
+  "换掉": "她的具体经历"
+ },
+ {
+  "起": 2.8,
+  "止": 7.6,
+  "画面": "未看片",
+  "原话": "This one dries quickly, which is the whole reason I kept it.",
+  "中文": "这块干得快，我就是为这个留下的",
+  "作用": "卖点",
+  "留下": "一句话带一个卖点",
+  "换掉": "干得快，我没试过"
+ },
+ {
+  "起": 7.6,
+  "止": 11.4,
+  "画面": "未看片",
+  "原话": "It also lies flat, so nobody trips on the edge.",
+  "中文": "它还很平，没人会被边绊到",
+  "作用": "卖点",
+  "留下": "说到哪拍到哪",
+  "换掉": "不绊脚，我没确认过"
+ },
+ {
+  "起": 11.4,
+  "止": 19.8,
+  "画面": "未看片",
+  "原话": "Look, the top is smooth, and when I flip it over you can see the textured back that touches the floor.",
+  "中文": "正面是平滑的，翻过来能看到贴地那面的纹路",
+  "作用": "证据",
+  "留下": "正面、反面翻着讲，边说边给人看",
+  "换掉": "她那块的纹路，不是我的货"
+ },
+ {
+  "起": 19.8,
+  "止": 24.8,
+  "画面": "未看片",
+  "原话": "The brand also makes towels I already use.",
+  "中文": "这个牌子的毛巾我也在用",
+  "作用": "品牌背书",
+  "留下": "无",
+  "换掉": "整段不用，我没有牌子可借"
+ },
+ {
+  "起": 24.8,
+  "止": 34.6,
+  "画面": "未看片",
+  "原话": "I keep one by the shower and one by the sink. Check the size chart before you order, that is my only tip.",
+  "中文": "淋浴边一块，洗手台边一块。下单前看尺寸表",
+  "作用": "促单",
+  "留下": "结尾给一句下单前要知道的话",
+  "换掉": "买了两块，不能编"
+ }
+]

@@ -1,0 +1,142 @@
+{
+ "说明": "自编样例，数字和文字都不是真的，只用来试流程",
+ "Code": 0,
+ "Data": [
+  {
+   "Title": "软硅藻泥浴室地垫吸水速干防滑卫生间门口脚垫 50*80",
+   "Url": "https://detail.1688.com/offer/000000000001.html",
+   "Price": 7.9,
+   "ProductId": "000000000001",
+   "StoreName": "示例供应商甲",
+   "SalesOf30d": 100,
+   "WholesalePriceRange": [
+    {
+     "Price": "8.6",
+     "PurchaseQuantity": "1-99"
+    },
+    {
+     "Price": "7.9",
+     "PurchaseQuantity": "100-499"
+    },
+    {
+     "Price": "7.2",
+     "PurchaseQuantity": "≥500"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 1
+  },
+  {
+   "Title": "硅藻泥软地垫吸水垫橡胶底浴室家用脚垫",
+   "Url": "https://detail.1688.com/offer/000000000002.html",
+   "Price": 8.4,
+   "ProductId": "000000000002",
+   "StoreName": "示例供应商乙",
+   "SalesOf30d": 200,
+   "WholesalePriceRange": [
+    {
+     "Price": "8.4",
+     "PurchaseQuantity": "≥1"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 1
+  },
+  {
+   "Title": "加厚绒面浴室地垫长毛吸水防滑垫",
+   "Url": "https://detail.1688.com/offer/000000000003.html",
+   "Price": 11.5,
+   "ProductId": "000000000003",
+   "StoreName": "示例供应商丙",
+   "SalesOf30d": 300,
+   "WholesalePriceRange": [
+    {
+     "Price": "11.5",
+     "PurchaseQuantity": "≥2"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 2
+  },
+  {
+   "Title": "PVC 浴室防滑垫带吸盘淋浴房脚垫",
+   "Url": "https://detail.1688.com/offer/000000000004.html",
+   "Price": 6.3,
+   "ProductId": "000000000004",
+   "StoreName": "示例供应商丁",
+   "SalesOf30d": 400,
+   "WholesalePriceRange": [
+    {
+     "Price": "6.3",
+     "PurchaseQuantity": "≥1"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 1
+  },
+  {
+   "Title": "硅藻土硬地垫石板吸水垫",
+   "Url": "https://detail.1688.com/offer/000000000005.html",
+   "Price": 13.8,
+   "ProductId": "000000000005",
+   "StoreName": "示例供应商戊",
+   "SalesOf30d": 500,
+   "WholesalePriceRange": [
+    {
+     "Price": "13.8",
+     "PurchaseQuantity": "≥1"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 1
+  },
+  {
+   "Title": "地毯防滑贴片 浴室地垫固定贴",
+   "Url": "https://detail.1688.com/offer/000000000006.html",
+   "Price": 0.6,
+   "ProductId": "000000000006",
+   "StoreName": "示例供应商己",
+   "SalesOf30d": 600,
+   "WholesalePriceRange": [
+    {
+     "Price": "0.6",
+     "PurchaseQuantity": "≥100"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 100
+  },
+  {
+   "Title": "橡胶底薄款速干地垫浴室门口进门垫",
+   "Url": "https://detail.1688.com/offer/000000000007.html",
+   "Price": 7.4,
+   "ProductId": "000000000007",
+   "StoreName": "示例供应商庚",
+   "SalesOf30d": 700,
+   "WholesalePriceRange": [
+    {
+     "Price": "7.4",
+     "PurchaseQuantity": "≥10"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 10
+  },
+  {
+   "Title": "酒店棉质地巾 浴室吸水毛巾地垫",
+   "Url": "https://detail.1688.com/offer/000000000008.html",
+   "Price": 5.8,
+   "ProductId": "000000000008",
+   "StoreName": "示例供应商辛",
+   "SalesOf30d": 800,
+   "WholesalePriceRange": [
+    {
+     "Price": "5.8",
+     "PurchaseQuantity": "≥50"
+    }
+   ],
+   "ShippingOrigin": "示例市",
+   "MinOrderQuantity": 50
+  }
+ ]
+}

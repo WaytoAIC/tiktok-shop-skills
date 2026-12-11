@@ -1,0 +1,133 @@
+{
+ "说明": "自编样例，数字和文字都不是真的，只用来试流程",
+ "list": [
+  {
+   "product": {
+    "product_id": "9000000000051",
+    "title": "Slim Bath Mat Fits Under Door (sample)",
+    "floor_price": 10.9,
+    "ceiling_price": 10.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 80,
+    "last_28d_units_sold": 330,
+    "last_90d_units_sold": 990,
+    "total_units_sold": 1980
+   },
+   "distribution_summary": {
+    "linked_video_count": 96,
+    "linked_creator_count": 31
+   },
+   "shop": {
+    "shop_name": "Sample Shop 51"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000052",
+    "title": "Quick Dry Thin Mat 3 Pack (sample)",
+    "floor_price": 24.9,
+    "ceiling_price": 24.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 33,
+    "last_28d_units_sold": 120,
+    "last_90d_units_sold": 360,
+    "total_units_sold": 720
+   },
+   "distribution_summary": {
+    "linked_video_count": 22,
+    "linked_creator_count": 9
+   },
+   "shop": {
+    "shop_name": "Sample Shop 52"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000053",
+    "title": "Memory Foam Bath Rug (sample)",
+    "floor_price": 15.9,
+    "ceiling_price": 15.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 110,
+    "last_28d_units_sold": 480,
+    "last_90d_units_sold": 1440,
+    "total_units_sold": 2880
+   },
+   "distribution_summary": {
+    "linked_video_count": 140,
+    "linked_creator_count": 52
+   },
+   "shop": {
+    "shop_name": "Sample Shop 53"
+   }
+  },
+  {
+   "product": {
+    "product_id": "9000000000054",
+    "title": "Super Absorbent Thin Floor Mat Kitchen (sample)",
+    "floor_price": 8.9,
+    "ceiling_price": 8.9,
+    "region": "US",
+    "currency_code": "USD",
+    "product_rating": 4.3,
+    "launch_date": "2026-05-01",
+    "commission_rate_percent": 10,
+    "category": {
+     "l3": {
+      "name": "Bath Mats"
+     }
+    },
+    "tiktok_product_url": ""
+   },
+   "sales_summary": {
+    "last_7d_units_sold": 18,
+    "last_28d_units_sold": 70,
+    "last_90d_units_sold": 210,
+    "total_units_sold": 420
+   },
+   "distribution_summary": {
+    "linked_video_count": 15,
+    "linked_creator_count": 6
+   },
+   "shop": {
+    "shop_name": "Sample Shop 54"
+   }
+  }
+ ]
+}

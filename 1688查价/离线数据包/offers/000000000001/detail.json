@@ -1,0 +1,28 @@
+{
+ "说明": "自编样例，数字和文字都不是真的，只用来试流程",
+ "Code": 0,
+ "Data": {
+  "Title": "软硅藻泥浴室地垫吸水速干防滑卫生间门口脚垫 50*80",
+  "Url": "https://detail.1688.com/offer/000000000001.html",
+  "Price": 7.9,
+  "ProductId": "000000000001",
+  "StoreName": "示例供应商甲",
+  "SalesOf30d": 100,
+  "WholesalePriceRange": [
+   {
+    "Price": "8.6",
+    "PurchaseQuantity": "1-99"
+   },
+   {
+    "Price": "7.9",
+    "PurchaseQuantity": "100-499"
+   },
+   {
+    "Price": "7.2",
+    "PurchaseQuantity": "≥500"
+   }
+  ],
+  "ShippingOrigin": "示例市",
+  "MinOrderQuantity": 1
+ }
+}

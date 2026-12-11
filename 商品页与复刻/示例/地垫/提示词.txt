@@ -1,0 +1,10 @@
+AUDIO: one natural voice says this line exactly once, word for word, in native American English, every word and tone pronounced correctly: "Wanted a thick, fluffy bath mat? This isn't it. See the edge next to this coin? That's how thin it is. It lies flat on the floor, right by the shower. It's 19.7 by 31.5 inches, so measure your floor first." If a face is visible the lips match the line; otherwise it is a voice-over. Nothing else is spoken: everything below is silent stage direction and must never be read aloud. No music.
+STAGE DIRECTION:
+参考图 1 是要卖的商品。
+要卖的商品：颜色、形状、材质、比例必须和参考图 1 完全一样。深灰色长方形薄垫，一圈浅灰宽边，四角是圆的；很薄，侧面看是平的，没有绒毛。
+整段画面：普通家庭浴室，灰色瓷砖地面，白天自然光从侧面进来。全程只出现一双成年人的手和小腿以下，不露脸。
+0.0–3.0 秒：一只手把垫子从地上拎起一角，让侧面的薄边正对镜头，停住（贴近地面的近景，手机竖拍）
+3.0–7.0 秒：另一只手拿一枚硬币，竖着贴在垫子侧边比厚度，硬币不动（侧面微距，固定机位）
+7.0–11.0 秒：双手把垫子平放在淋浴间门口，从一头抚平到另一头，手离开画面（斜上方 45 度，中景）
+11.0–15.0 秒：一双光脚站上垫子，脚尖朝前，站稳不动，垫子两侧留出地砖（正上方俯拍，固定机位）
+手机实拍质感，手指数量正常，不要字幕、水印和标志。没写到的功效和效果不要加。

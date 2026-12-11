@@ -1,0 +1,25 @@
+{
+ "_说明": "16 个技能的门槛都在这里。标「起步值」的是起步值，用一阵再调。改完跑一次 考卷.py。",
+ "找品": {"至少几个": 8, "轻_克": 500, "中_克": 1000, "最长边_厘米": 45, "体积重除数": 6000, "包装加重_克": 50, "包装加边_厘米": 2, "留几个": 3, "来源": "起步值；体积重除数按常见空运 6000，以货代报价为准"},
+ "微改良": {"至少几位买家": 3, "来源": "经验值：同一需求 ≥3 位不同买家才列候选"},
+ "验货": {"最多几项": 8},
+ "算一单": {"目标净利率": 0.15, "待选净利率": 0.10, "来源": "沿用 选品 的 15% / 10%"},
+ "亏损线": {"固定支出备几个月": 3, "至少测几款": 3, "来源": "备 3 个月固定支出是经验值；至少测 3 款是起步值"},
+ "轮播": {"几页": [4, 8], "每页最多几个词": 14, "来源": "起步值：手机上一眼读完"},
+ "开头": {"几个": 5, "最长_秒": 3},
+ "直播": {"时长_秒": [60, 900]},
+ "首信": {"最多几句": 3},
+ "承诺词": ["\\bwe(?:'|’)?ll (?:give|send) you a (?:full |partial )?refund", "\\bwe will refund", "\\bfull refund (?:has been|is) (?:issued|approved)", "\\bguarantee", "\\bfree replacement (?:is|has been)", "我们会给您退款", "已为您退款", "保证"],
+ "改评词": ["change (?:your|the) (?:review|rating)", "(?:update|edit|remove|delete) (?:your|the) (?:review|rating)", "5[- ]star", "五星", "改(?:一下)?评价", "删(?:除|掉)?(?:您的)?(?:差评|评价)"],
+ "催单假话": ["only \\d+ left", "last (?:one|chance|few)", "selling out", "almost gone", "lowest price", "just for (?:today|you)", "仅剩", "最后\\d*[件单]", "全网最低", "马上售罄"],
+ "侵权禁售八类": {
+  "别人的牌子": ["https://branddb.wipo.int/en", "https://tmsearch.uspto.gov"],
+  "卡通影视名人": ["https://branddb.wipo.int/en", "https://www.google.com/imghp"],
+  "外观专利": ["https://patents.google.com", "https://designdb.wipo.int"],
+  "功能专利": ["https://patents.google.com"],
+  "带电带液带磁": ["问货代：要哪些运输文件"],
+  "碰食品碰儿童碰皮肤": ["https://www.cpsc.gov/Business--Manufacturing", "问供应商要检测报告"],
+  "功效说法": ["问供应商要检测报告"],
+  "平台禁限售": ["https://seller-us.tiktok.com/university"]
+ }
+}

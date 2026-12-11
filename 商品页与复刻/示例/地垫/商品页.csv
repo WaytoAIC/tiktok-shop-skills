@@ -1,0 +1,48 @@
+﻿位置,文字,中文或说明,依据,结果,理由
+标题 1,"Thin Diatomite Bath Mat, 0.16 in Low-Profile Absorbent Bathroom Rug with Raised-Dot Grip Back, for Shower, Tub, Sink and Laundry Room",硅藻泥薄浴室地垫，厚 0.4 厘米，低矮吸水，底面凸点抓地，淋浴间、浴缸、洗手台、洗衣房都能用,F-01 F-02 F-10 F-11 F-12 F-18,先验证,先确认 F-02 材质、F-11 防滑、F-12 吸水、F-18 底面
+标题 2,"Low-Profile Bath Mat That Fits Under Doors, 0.16 in Thin Absorbent Shower Floor Mat, Wipe-Clean, Rolls Up to Store",门从上面过得去的薄浴室地垫，厚 0.4 厘米，吸水，一擦就干净，能卷起来放,F-01 F-10 F-12 F-07 F-19 F-21,先验证,先确认 F-12 吸水、F-07 清洗或使用方法、F-19 收纳、F-21 门能不能从上面过
+标题 3,"Dark Gray Bath Mat with Light Gray Border, 0.16 in Thin Diatomite Rug for Shower, Tub and Laundry Room",深灰色浅灰边浴室地垫，厚 0.4 厘米的硅藻泥薄垫,F-01 F-02 F-05 F-10,先验证,先确认 F-02 材质
+卖点 1,"Your door clears it. At 0.16 in, it lies flat where a fluffy rug would bunch up.",门过得去。厚 0.4 厘米，平平贴着地，不像厚绒垫会拱起来。,F-10 F-21 V-01,先验证,先确认 F-21 门能不能从上面过
+卖点 2,"Wet feet, dry floor. The diatomite top pulls in the water as you step out.",脚是湿的，地是干的。一踩出来，硅藻泥面就把水吸进去。,F-02 F-12 V-06,先验证,先确认 F-02 材质、F-12 吸水
+卖点 3,Raised dots underneath grip the floor while you find your footing.,底面的凸点抓着地，让你站稳。,F-11 F-18 V-05,先验证,先确认 F-11 防滑、F-18 底面
+卖点 4,"Wipe, rinse, hang. No fluff to trap hair.",一擦、一冲、一挂。没有长绒，不藏头发。,F-07 F-20,先验证,先确认 F-07 清洗或使用方法、F-20 表面
+卖点 5,Rolls up small. Two sizes: 15.7 x 23.6 in and 19.7 x 31.5 in.,卷起来不占地方。两个尺寸：40×60、50×80 厘米。,F-03 F-16 F-19,先验证,先确认 F-16 小号尺寸、F-19 收纳
+详情 1,"Step out onto something dry
+The soft diatomite surface takes in the water from your feet. Watch your footprint go from dark to gone.",一步踩在干的地方。软硅藻泥面把脚上的水吸进去，看着脚印从深到没。,F-02 F-12 V-06,先验证,先确认 F-02 材质、F-12 吸水
+详情 2,"The door swings right over it
+It is only 0.16 in thick, so it can live behind the door, not in the way of it.",门直接从上面过。只有 0.4 厘米厚，放在门后也不挡门。,F-10 F-21,先验证,先确认 F-21 门能不能从上面过
+详情 3,"Dots that hold on
+Flip it over and you will see rows of small raised dots. They do the gripping on tile.",凸点抓地。翻过来能看到一排排小凸点，抓住瓷砖的就是它们。,F-11 F-18 V-05,先验证,先确认 F-11 防滑、F-18 底面
+详情 4,"Clean in the time it takes to rinse the tub
+Wipe with a damp cloth and a drop of dish soap, rinse, and hang to dry.",刷浴缸的工夫就洗好了。湿布加一滴洗洁精擦一擦，冲干净，挂起来晾。,F-07,先验证,先确认 F-07 清洗或使用方法
+详情 5,"Read this before you order
+This is a thin, firm mat. If you want a plush rug that feels like a cushion, choose a thick pile one instead.",下单前看这一句。这是薄的、偏硬的垫子。想要踩上去像坐垫的，请买厚绒款。,F-10 V-01 V-02 V-03,能用,
+详情 6,"Size and what you get
+One mat per pack. Small is 15.7 x 23.6 in, Large is 19.7 x 31.5 in. Mark it on your floor with tape first.",尺寸和到手：一包 1 块。小号 40×60，大号 50×80 厘米。先用胶带在地上比一下。,F-03 F-06 F-16 V-04,先验证,先确认 F-06 包装里有几件、F-16 小号尺寸
+类目,Bath Mats,对标商品卡里两款同行的三级类目都是 Bath Mats,,先验证,上架时在后台类目树里选，选不到就挑最近的
+属性 材质,Material: Soft diatomite,软硅藻泥,F-02,先验证,先确认 F-02 材质
+属性 颜色,"Color: Dark gray, light gray border",深灰色，浅灰宽边,F-05,能用,
+属性 形状,"Shape: Rectangle, rounded corners",长方形，圆角,F-20,先验证,先确认 F-20 表面
+属性 尺寸,Size: 15.7 x 23.6 in / 19.7 x 31.5 in,40×60 / 50×80 厘米,F-03 F-16,先验证,先确认 F-16 小号尺寸
+属性 厚度,Thickness: 0.16 in,0.4 厘米,F-10,能用,
+属性 底面,"Backing: Raised dots, black",黑色凸点,F-18,先验证,先确认 F-18 底面
+属性 一包几件,Quantity per Pack: 1,1 块,F-06,先验证,先确认 F-06 包装里有几件
+属性 怎么洗,"Care Instructions: Wipe, rinse, hang dry",擦、冲、挂晾,F-07,先验证,先确认 F-07 清洗或使用方法
+规格 1,Large / 19.7 x 31.5 in　$9.99,大号，50×80 厘米,F-03 F-08,先验证,先确认 F-08 计划售价
+规格 2,Small / 15.7 x 23.6 in　$7.99,小号，40×60 厘米,F-16 F-17,先验证,先确认 F-16 小号尺寸、F-17 小号计划售价
+包裹重量,—,连包装一起量，算运费用,F-14,缺,档案里没有，打包好称一次、量一次
+包裹尺寸,50×80×2 厘米,连包装一起量，算运费用,F-15,先验证,打包好再量一次
+图片 1,AI_01_主图.jpg,主图,,先验证,AI 照原图生成的，拿实物比过再用
+图片 2,AI_02_尺寸.jpg,尺寸,,先验证,AI 照原图生成的，拿实物比过再用
+图片 3,AI_03_场景.jpg,场景,,先验证,AI 照原图生成的，拿实物比过再用
+图片 4,AI_04_底面.jpg,底面,,先验证,AI 照原图生成的，拿实物比过再用
+图片 5,AI_05_细节.jpg,细节,,先验证,AI 照原图生成的，拿实物比过再用
+图片 6,AI_06_厚度.jpg,厚度,,先验证,AI 照原图生成的，拿实物比过再用
+图片 7,AI_07_清洗.jpg,清洗,,先验证,AI 照原图生成的，拿实物比过再用
+图片 8,AI_08_薄厚对比.jpg,薄厚对比,,先验证,AI 照原图生成的，拿实物比过再用
+图片 9,AI_09_吸水.jpg,吸水,,先验证,AI 照原图生成的，拿实物比过再用
+商品视频,—,,,缺,照对标的商品视频拍一条，存成 商品视频.mp4
+拍摄 A1,尺子贴在侧边，拍清 0.4 厘米的读数（侧面平视，旁边放一枚硬币） 图上的字：0.16 in,回答买家：V-01 到底多薄,F-10 V-01,能用,
+拍摄 A2,铺在自家浴室门口，开关门一遍（贴近地面，拍门底和垫子的缝）,回答买家：门过不过得去,F-21,先验证,先确认 F-21 门能不能从上面过
+拍摄 A3,湿脚踩上去再抬起，同一机位拍 0 秒、30 秒、2 分钟（俯拍，手机计时器放在旁边）,回答买家：V-06 真的吸水吗,F-12 V-06,先验证,先确认 F-12 吸水
+拍摄 A4,瓷砖泼水，垫子铺上，脚左右蹬（侧面，以砖缝当参照看有没有移动）,回答买家：V-05 滑不滑,F-11 V-05,先验证,先确认 F-11 防滑

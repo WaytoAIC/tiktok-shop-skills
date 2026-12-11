@@ -1,0 +1,31 @@
+{
+  "品名": "浴室地垫",
+  "做什么": "回信",
+  "档案": "商品页与复刻/示例/地垫",
+  "我答应过的": "佣金 15%，可以寄样 1 件",
+  "来信": [
+    {
+      "原话": {
+        "原文": "Hey! Love the idea. What's the commission and can you send me 2 samples?\nIs it machine washable? I film laundry stuff\nI only do paid collabs, $300 per video",
+        "文件": "来信.txt"
+      },
+      "中文": "嗨！我喜欢这个点子。佣金是多少？能寄两件样品吗？可以机洗吗？我拍洗衣相关内容。我只接付费合作，每条视频 300 美元。",
+      "ta要什么": [
+        "要报价",
+        "要样品",
+        "问规格",
+        "要付费合作"
+      ],
+      "回信": "Hey, thanks for getting back to me! The commission is 15%, and I can send one sample. I’m still checking whether the mat can go in the washing machine. Thanks for sharing your rate. Let me check what we can do on the paid collab.",
+      "回信_中文": "嗨，谢谢你回我！佣金是 15%，我可以寄一件样品。地垫能不能放进洗衣机洗，我还在确认。谢谢你告诉我报价，付费合作这块我先确认一下。",
+      "要你定的": "要不要接受每条视频 300 美元的付费合作？机洗请先向供应商核实，档案 F-07 缺清洗说明。",
+      "依据": [],
+      "规格核对": {
+        "文件": "档案.json",
+        "编号": "F-07",
+        "项目": "清洗或使用方法",
+        "状态": "缺"
+      }
+    }
+  ]
+}

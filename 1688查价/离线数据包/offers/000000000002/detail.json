@@ -1,0 +1,20 @@
+{
+ "说明": "自编样例，数字和文字都不是真的，只用来试流程",
+ "Code": 0,
+ "Data": {
+  "Title": "硅藻泥软地垫吸水垫橡胶底浴室家用脚垫",
+  "Url": "https://detail.1688.com/offer/000000000002.html",
+  "Price": 8.4,
+  "ProductId": "000000000002",
+  "StoreName": "示例供应商乙",
+  "SalesOf30d": 200,
+  "WholesalePriceRange": [
+   {
+    "Price": "8.4",
+    "PurchaseQuantity": "≥1"
+   }
+  ],
+  "ShippingOrigin": "示例市",
+  "MinOrderQuantity": 1
+ }
+}

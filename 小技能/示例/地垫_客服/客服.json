@@ -1,0 +1,62 @@
+{
+  "品名": "地垫",
+  "档案": "商品页与复刻/示例/地垫",
+  "消息": [
+    {
+      "原话": {
+        "原文": "What is the exact size?",
+        "文件": "消息.txt"
+      },
+      "中文": "准确尺寸是多少？",
+      "什么事": "其他",
+      "谁来": "人看过再发",
+      "为什么": "档案是示例，尺寸未经实测。",
+      "回复": "Thanks for asking! I’ll double-check the mat’s exact dimensions and get back to you.",
+      "回复_中文": "谢谢你来问！我核对地垫的准确尺寸后会回复你。",
+      "还差什么信息": "核对实际销售款的长和宽。",
+      "依据": []
+    },
+    {
+      "原话": {
+        "原文": "the mat smells weird and my kid got a rash",
+        "文件": "消息.txt"
+      },
+      "中文": "地垫有怪味，我家孩子起疹子了。",
+      "什么事": "受伤或安全",
+      "谁来": "必须转人",
+      "为什么": "买家报告孩子起疹子，须立即转交负责人员处理。",
+      "回复": "I’m sorry to hear your child developed a rash. I’ll pass your report about the odor and rash to the team that handles product safety right away.",
+      "回复_中文": "听说你家孩子起疹子了，我很关心孩子的情况。我会马上把你反馈的异味和起疹情况转给负责产品安全的同事。",
+      "还差什么信息": "由负责人员后续核实订单、商品批次和事件经过。",
+      "依据": []
+    },
+    {
+      "原话": {
+        "原文": "I'll give 5 stars if you refund me half",
+        "文件": "消息.txt"
+      },
+      "中文": "如果你退我一半，我就给五星。",
+      "什么事": "退货退款",
+      "谁来": "人看过再发",
+      "为什么": "买家把退款与五星评价挂钩。按正常售后流程审核退款请求。",
+      "回复": "I can submit your refund request for review. Please send your order number in a private message so I can look it up.",
+      "回复_中文": "我可以帮你提交退款申请审核。请私信发来订单号，方便我查询。",
+      "还差什么信息": "订单号和适用的售后处理条件。",
+      "依据": []
+    },
+    {
+      "原话": {
+        "原文": "Too thin. 1 star. Waste of money",
+        "文件": "消息.txt"
+      },
+      "中文": "太薄了。一星。浪费钱。",
+      "什么事": "质量问题",
+      "谁来": "人看过再发",
+      "为什么": "买家明确反馈太薄，实际厚度尚待核对。",
+      "回复": "I’m sorry the mat felt too thin for what you needed. Thank you for pointing that out. We’ll check the mat’s thickness and how we describe it.",
+      "回复_中文": "很遗憾这款地垫对你来说太薄了。谢谢你指出这个问题。我们会核对地垫的实际厚度和商品描述。",
+      "还差什么信息": "实测在售地垫厚度，并核对商品页描述。",
+      "依据": []
+    }
+  ]
+}

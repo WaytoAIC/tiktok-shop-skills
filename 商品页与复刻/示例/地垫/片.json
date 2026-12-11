@@ -1,0 +1,55 @@
+{
+ "名字": "地垫",
+ "来源": "参考片字幕_自编.vtt",
+ "为什么选它": "自编字幕，用来示范怎么拆",
+ "总长": 34.6,
+ "字幕": [
+  {
+   "起": 0.0,
+   "止": 2.8,
+   "话": "I bought the wrong bath mat twice, so learn from me."
+  },
+  {
+   "起": 2.8,
+   "止": 7.6,
+   "话": "This one dries quickly, which is the whole reason I kept it."
+  },
+  {
+   "起": 7.6,
+   "止": 11.4,
+   "话": "It also lies flat, so nobody trips on the edge."
+  },
+  {
+   "起": 11.4,
+   "止": 19.8,
+   "话": "Look, the top is smooth, and when I flip it over you can see the textured back that touches the floor."
+  },
+  {
+   "起": 19.8,
+   "止": 24.8,
+   "话": "The brand also makes towels I already use."
+  },
+  {
+   "起": 24.8,
+   "止": 34.6,
+   "话": "I keep one by the shower and one by the sink. Check the size chart before you order, that is my only tip."
+  }
+ ],
+ "镜头": [],
+ "行动卡": {
+  "编号": "C-01",
+  "标题": "开头就说清楚：这是薄垫，不是厚绒垫",
+  "要讲": [
+   "开头就说明白：这是薄垫，踩上去是平的",
+   "薄的好处一句话带过：门能从上面过"
+  ],
+  "必须拍到": [
+   "手指捏起一角，旁边放一枚硬币比厚度",
+   "开关浴室门，垫子不被门带走",
+   "和一块厚绒垫并排放，镜头给侧面"
+  ],
+  "不要": [
+   "别用「柔软」「云朵脚感」这类词"
+  ]
+ }
+}

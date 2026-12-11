@@ -1,0 +1,303 @@
+{
+ "标题": [
+  {
+   "文字": "Thin Diatomite Bath Mat, 0.16 in Low-Profile Absorbent Bathroom Rug with Raised-Dot Grip Back, for Shower, Tub, Sink and Laundry Room",
+   "中文": "硅藻泥薄浴室地垫，厚 0.4 厘米，低矮吸水，底面凸点抓地，淋浴间、浴缸、洗手台、洗衣房都能用",
+   "依据": [
+    "F-01",
+    "F-02",
+    "F-10",
+    "F-11",
+    "F-12",
+    "F-18"
+   ],
+   "选用": true
+  },
+  {
+   "文字": "Low-Profile Bath Mat That Fits Under Doors, 0.16 in Thin Absorbent Shower Floor Mat, Wipe-Clean, Rolls Up to Store",
+   "中文": "门从上面过得去的薄浴室地垫，厚 0.4 厘米，吸水，一擦就干净，能卷起来放",
+   "依据": [
+    "F-01",
+    "F-10",
+    "F-12",
+    "F-07",
+    "F-19",
+    "F-21"
+   ]
+  },
+  {
+   "文字": "Dark Gray Bath Mat with Light Gray Border, 0.16 in Thin Diatomite Rug for Shower, Tub and Laundry Room",
+   "中文": "深灰色浅灰边浴室地垫，厚 0.4 厘米的硅藻泥薄垫",
+   "依据": [
+    "F-01",
+    "F-02",
+    "F-05",
+    "F-10"
+   ]
+  }
+ ],
+ "卖点": [
+  {
+   "文字": "Your door clears it. At 0.16 in, it lies flat where a fluffy rug would bunch up.",
+   "中文": "门过得去。厚 0.4 厘米，平平贴着地，不像厚绒垫会拱起来。",
+   "依据": [
+    "F-10",
+    "F-21",
+    "V-01"
+   ]
+  },
+  {
+   "文字": "Wet feet, dry floor. The diatomite top pulls in the water as you step out.",
+   "中文": "脚是湿的，地是干的。一踩出来，硅藻泥面就把水吸进去。",
+   "依据": [
+    "F-02",
+    "F-12",
+    "V-06"
+   ]
+  },
+  {
+   "文字": "Raised dots underneath grip the floor while you find your footing.",
+   "中文": "底面的凸点抓着地，让你站稳。",
+   "依据": [
+    "F-11",
+    "F-18",
+    "V-05"
+   ]
+  },
+  {
+   "文字": "Wipe, rinse, hang. No fluff to trap hair.",
+   "中文": "一擦、一冲、一挂。没有长绒，不藏头发。",
+   "依据": [
+    "F-07",
+    "F-20"
+   ]
+  },
+  {
+   "文字": "Rolls up small. Two sizes: 15.7 x 23.6 in and 19.7 x 31.5 in.",
+   "中文": "卷起来不占地方。两个尺寸：40×60、50×80 厘米。",
+   "依据": [
+    "F-03",
+    "F-16",
+    "F-19"
+   ]
+  }
+ ],
+ "主图": [
+  {
+   "版": "A",
+   "第几张": 1,
+   "回答买家": "V-01 到底多薄",
+   "画面": "尺子贴在侧边，拍清 0.4 厘米的读数",
+   "角度和参照": "侧面平视，旁边放一枚硬币",
+   "图上的字": "0.16 in",
+   "依据": [
+    "F-10",
+    "V-01"
+   ]
+  },
+  {
+   "版": "A",
+   "第几张": 2,
+   "回答买家": "门过不过得去",
+   "画面": "铺在自家浴室门口，开关门一遍",
+   "角度和参照": "贴近地面，拍门底和垫子的缝",
+   "图上的字": "",
+   "依据": [
+    "F-21"
+   ]
+  },
+  {
+   "版": "A",
+   "第几张": 3,
+   "回答买家": "V-06 真的吸水吗",
+   "画面": "湿脚踩上去再抬起，同一机位拍 0 秒、30 秒、2 分钟",
+   "角度和参照": "俯拍，手机计时器放在旁边",
+   "图上的字": "",
+   "依据": [
+    "F-12",
+    "V-06"
+   ]
+  },
+  {
+   "版": "A",
+   "第几张": 4,
+   "回答买家": "V-05 滑不滑",
+   "画面": "瓷砖泼水，垫子铺上，脚左右蹬",
+   "角度和参照": "侧面，以砖缝当参照看有没有移动",
+   "图上的字": "",
+   "依据": [
+    "F-11",
+    "V-05"
+   ]
+  }
+ ],
+ "盲测答案": {
+  "主图": "一块很薄的浴室地垫，洗完澡出来踩的"
+ },
+ "详情": [
+  {
+   "小标题": "Step out onto something dry",
+   "文字": "The soft diatomite surface takes in the water from your feet. Watch your footprint go from dark to gone.",
+   "中文": "一步踩在干的地方。软硅藻泥面把脚上的水吸进去，看着脚印从深到没。",
+   "依据": [
+    "F-02",
+    "F-12",
+    "V-06"
+   ],
+   "图": 9
+  },
+  {
+   "小标题": "The door swings right over it",
+   "文字": "It is only 0.16 in thick, so it can live behind the door, not in the way of it.",
+   "中文": "门直接从上面过。只有 0.4 厘米厚，放在门后也不挡门。",
+   "依据": [
+    "F-10",
+    "F-21"
+   ],
+   "图": 6
+  },
+  {
+   "小标题": "Dots that hold on",
+   "文字": "Flip it over and you will see rows of small raised dots. They do the gripping on tile.",
+   "中文": "凸点抓地。翻过来能看到一排排小凸点，抓住瓷砖的就是它们。",
+   "依据": [
+    "F-11",
+    "F-18",
+    "V-05"
+   ],
+   "图": 4
+  },
+  {
+   "小标题": "Clean in the time it takes to rinse the tub",
+   "文字": "Wipe with a damp cloth and a drop of dish soap, rinse, and hang to dry.",
+   "中文": "刷浴缸的工夫就洗好了。湿布加一滴洗洁精擦一擦，冲干净，挂起来晾。",
+   "依据": [
+    "F-07"
+   ],
+   "图": 7
+  },
+  {
+   "小标题": "Read this before you order",
+   "文字": "This is a thin, firm mat. If you want a plush rug that feels like a cushion, choose a thick pile one instead.",
+   "中文": "下单前看这一句。这是薄的、偏硬的垫子。想要踩上去像坐垫的，请买厚绒款。",
+   "依据": [
+    "F-10",
+    "V-01",
+    "V-02",
+    "V-03"
+   ],
+   "图": 8
+  },
+  {
+   "小标题": "Size and what you get",
+   "文字": "One mat per pack. Small is 15.7 x 23.6 in, Large is 19.7 x 31.5 in. Mark it on your floor with tape first.",
+   "中文": "尺寸和到手：一包 1 块。小号 40×60，大号 50×80 厘米。先用胶带在地上比一下。",
+   "依据": [
+    "F-03",
+    "F-06",
+    "F-16",
+    "V-04"
+   ],
+   "图": 2
+  }
+ ],
+ "类目": {
+  "路径": "Bath Mats",
+  "怎么选的": "对标商品卡里两款同行的三级类目都是 Bath Mats"
+ },
+ "属性": [
+  {
+   "名": "Material",
+   "中文名": "材质",
+   "值": "Soft diatomite",
+   "中文": "软硅藻泥",
+   "依据": [
+    "F-02"
+   ]
+  },
+  {
+   "名": "Color",
+   "中文名": "颜色",
+   "值": "Dark gray, light gray border",
+   "中文": "深灰色，浅灰宽边",
+   "依据": [
+    "F-05"
+   ]
+  },
+  {
+   "名": "Shape",
+   "中文名": "形状",
+   "值": "Rectangle, rounded corners",
+   "中文": "长方形，圆角",
+   "依据": [
+    "F-20"
+   ]
+  },
+  {
+   "名": "Size",
+   "中文名": "尺寸",
+   "值": "15.7 x 23.6 in / 19.7 x 31.5 in",
+   "中文": "40×60 / 50×80 厘米",
+   "依据": [
+    "F-03",
+    "F-16"
+   ]
+  },
+  {
+   "名": "Thickness",
+   "中文名": "厚度",
+   "值": "0.16 in",
+   "中文": "0.4 厘米",
+   "依据": [
+    "F-10"
+   ]
+  },
+  {
+   "名": "Backing",
+   "中文名": "底面",
+   "值": "Raised dots, black",
+   "中文": "黑色凸点",
+   "依据": [
+    "F-18"
+   ]
+  },
+  {
+   "名": "Quantity per Pack",
+   "中文名": "一包几件",
+   "值": "1",
+   "中文": "1 块",
+   "依据": [
+    "F-06"
+   ]
+  },
+  {
+   "名": "Care Instructions",
+   "中文名": "怎么洗",
+   "值": "Wipe, rinse, hang dry",
+   "中文": "擦、冲、挂晾",
+   "依据": [
+    "F-07"
+   ]
+  }
+ ],
+ "规格": [
+  {
+   "款式": "Large / 19.7 x 31.5 in",
+   "中文": "大号，50×80 厘米",
+   "价格": "$9.99",
+   "依据": [
+    "F-03",
+    "F-08"
+   ]
+  },
+  {
+   "款式": "Small / 15.7 x 23.6 in",
+   "中文": "小号，40×60 厘米",
+   "价格": "$7.99",
+   "依据": [
+    "F-16",
+    "F-17"
+   ]
+  }
+ ]
+}
