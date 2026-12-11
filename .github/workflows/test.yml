@@ -11,6 +11,8 @@ jobs:
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
         python: ["3.9", "3.12"]
+        exclude:
+          - {os: ubuntu-latest, python: "3.9"}      # GitHub 的 Ubuntu 机器上已经没有 3.9
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
