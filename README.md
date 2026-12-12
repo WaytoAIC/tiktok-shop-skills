@@ -66,11 +66,11 @@
 
 # TikTok Shop 技能包 · TikTok Shop Agent Skills
 
-26 个给 AI 助手用的技能（Codex / Claude Code / OpenClaw），从选品、核价、商品页、内容到评论复盘。每个技能干一件事，你给材料，它出一张网页或一张表。
+27 个给 AI 助手用的技能（Codex / Claude Code / OpenClaw），从选品、核价、产品知识库、商品页、内容到评论复盘。每个技能干一件事，你给材料，它出一张网页或一张表。
 
 **AI 起草，脚本查数和算账，你拍板。** 编的原话、对不上的数字、没依据的卖点，脚本会退回。没有一个技能会替你发消息、下单或上架。
 
-## 26 个技能
+## 27 个技能
 
 | 环节 | 技能 | 做什么 | 另外要有 |
 |---|---|---|---|
@@ -86,7 +86,8 @@
 | 拿货前检查 | [侵权禁售初筛](小技能/侵权禁售初筛/SKILL.md) | 照图和文字查八类风险 | 不用 |
 |  | [拿样验货单](小技能/拿样验货单/SKILL.md) | 照差评列验货项，能打印 | 不用 |
 |  | [微改良方案](小技能/微改良方案/SKILL.md) | 从买家原话里找小改动 | 不用 |
-| 商品页 | [产品档案与商品页](商品页与复刻/产品档案与商品页/SKILL.md) | 从产品档案生成整张商品卡，每句有出处 | 能生图的 AI |
+| 商品页 | [产品知识库](商品页与复刻/产品知识库/SKILL.md) | 一个品建一份知识库，亚马逊和 TikTok 共用：事实谁确认过、买家问题、关键词、竞品、定位，各平台还缺什么 | 不用 |
+|  | [产品档案与商品页](商品页与复刻/产品档案与商品页/SKILL.md) | 从产品档案生成整张商品卡，每句有出处 | 能生图的 AI |
 |  | [商品图](小技能/商品图/SKILL.md) | 一张实拍图出白底、场景、大小参照图 | 能生图的 AI |
 |  | [竞品一页拆解](小技能/竞品一页拆解/SKILL.md) | 竞品说了什么、买家认不认、从哪切入 | 不用 |
 | 内容 | [爆款复刻](商品页与复刻/爆款复刻/SKILL.md) | 照一条出过单的视频做自己的 15 秒短片 | 生成视频要 key |
@@ -150,7 +151,7 @@ cd tiktok-shop-skills && python3 install.py --target codex
 
 ## English
 
-26 agent skills for TikTok Shop sellers: product sourcing, costing, pre-order checks, listings, short-video content, creator and customer replies, and review follow-up. Skill instructions and output are in Chinese; buyer-facing copy is produced in English, Vietnamese, Thai and other languages.
+27 agent skills for TikTok Shop sellers: product sourcing, costing, a product knowledge base shared with Amazon, pre-order checks, listings, short-video content, creator and customer replies, and review follow-up. Skill instructions and output are in Chinese; buyer-facing copy is produced in English, Vietnamese, Thai and other languages.
 
 The AI drafts. Scripts verify quotes, check numbers and do the math. You decide. No skill sends messages, places orders or publishes listings.
 

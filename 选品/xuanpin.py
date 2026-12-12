@@ -20,6 +20,7 @@ import argparse
 import base64
 import csv
 import html
+import importlib.util
 import json
 import os
 import re
@@ -38,6 +39,9 @@ for _s in (sys.stdout, sys.stderr):
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = os.path.join(HERE, '离线数据包')
 OUT = os.path.join(HERE, '结果')
+CONTENT_DIR = os.path.join(os.path.dirname(HERE), '亚马逊品转TK')
+CONTENT_CANDIDATE = '内容小测候选'
+VERDICTS = ('能跟', CONTENT_CANDIDATE, '待核', '不跟')
 
 TAGS = {
     '抄竞品': {'类': ('通用款', '品牌款', '侵权风险', '安全合规', '看不懂'), '季节': ('全年', '季节品'),
@@ -116,11 +120,14 @@ def fetch(args):
     return d['list'] or [], None
 
 
-def fetch_pages(args, pages):
+def fetch_pages(args, pages, required=True):
     rows = {}
     for n in range(1, pages + 1):
         got, err = fetch(dict(args, page=n, pagesize=10))
         if err:
+            if not rows and not required:
+                print('低销量补查没有返回结果，本次只有已取得的样本：%s' % err)
+                break
             if not rows:
                 print('在线没取到:%s\n去掉 --online 就能用离线数据包。' % err)
                 sys.exit(2)
@@ -162,14 +169,27 @@ def gate_chao(r, K):
     return None
 
 
-def gate_peijian(r, K, words=()):
+def content_config():
+    return load(os.path.join(CONTENT_DIR, '口径.json'))
+
+
+def can_screen_for_content(r, sales_floor, video_ceiling):
+    units = r.get('近28天销量')
+    videos = r.get('带货视频数')
+    return (video_ceiling is not None and is_num(units) and 0 <= units < sales_floor
+            and is_num(videos) and 0 <= videos < video_ceiling)
+
+
+def gate_peijian(r, K, words=(), video_ceiling=None):
     t = str(r.get('标题', '')).lower()
     if words and not any(w.lower() in t for w in words):
         return '标题里没提到这个大单品'
     if r.get('全托管'):
         return '全托管店(平台自己定价,跟不了价)'
     if num(r.get('近28天销量')) < K['近28天销量至少']:
-        return '近 28 天不到 %d 件' % K['近28天销量至少']
+        if can_screen_for_content(r, K['近28天销量至少'], video_ceiling):
+            return None
+        return '近 28 天不到 %d 件,未达到内容候选条件' % K['近28天销量至少']
     if r['近7天占比'] < K['近7天占近28天至少']:
         return '最近 7 天在掉'
     return None
@@ -178,19 +198,29 @@ def gate_peijian(r, K, words=()):
 def screen(method, rows, K, words=()):
     """返回 (留下的候选, 漏斗)。纯函数,考卷直接测它。"""
     k = K[method]
-    gate = gate_chao if method == '抄竞品' else (lambda r, kk: gate_peijian(r, kk, words))
-    out, why = [], {}
+    is_accessory = method == '大单品配件'
+    tk = content_config() if is_accessory else None
+    video_ceiling = tk['内容供给']['没人拍_同形态带货视频合计少于'] if tk else None
+    out, content, why = [], [], {}
     for r in rows:
         r = derive(dict(r))
-        w = gate(r, k)
+        w = gate_peijian(r, k, words, video_ceiling) if is_accessory else gate_chao(r, k)
         if w:
             why[w] = why.get(w, 0) + 1
+        elif is_accessory and r['近28天销量'] < k['近28天销量至少']:
+            r['内容小测候选'] = True
+            content.append(r)
         else:
             out.append(r)
     key = (lambda r: -(r['每条视频带几件'] or 0)) if method == '抄竞品' else (lambda r: -num(r['近28天销量']))
     out.sort(key=lambda r: (key(r), r['product_id']))
     funnel = {'看了': len(rows), '过数': len(out), '刷掉': why}
-    out = out[:k['给AI标注的条数']]
+    cap = k['给AI标注的条数']
+    out = out[:cap]
+    if content:
+        content.sort(key=lambda r: (r['带货视频数'], key(r), r['product_id']))
+        funnel['内容初筛'] = len(content)
+        out.extend(content[:cap])
     for i, r in enumerate(out, 1):
         r['id'] = 'p%d' % i
     funnel['给AI标注'] = len(out)
@@ -212,11 +242,19 @@ def start(method, name, rows, src, case, words=()):
         os.replace(old, os.path.join(folder, '标注_旧.json'))
         print('原来的标注改名成 标注_旧.json 了:候选重新编过号,要重新打标签。')
     print('%s · %s(%s)' % (method, name, src))
-    print('看了 %d 个 → 过数 %d 个 → 取前 %d 个给 AI 看' % (fn['看了'], fn['过数'], fn['给AI标注']))
+    show_funnel(fn)
     for w, n in sorted(fn['刷掉'].items(), key=lambda x: -x[1]):
         print('  刷掉 %d 个:%s' % (n, w))
     print('候选:%s' % os.path.join(folder, '候选.json'))
     print('下一步:照 %s/SKILL.md 给每条打标签,写进 %s' % (method, os.path.join(folder, '标注.json')))
+
+
+def show_funnel(fn):
+    if fn.get('内容初筛'):
+        print('看了 %d 个 → 成交筛选 %d 个、内容初筛 %d 个 → 取 %d 个给 AI 看'
+              % (fn['看了'], fn['过数'], fn['内容初筛'], fn['给AI标注']))
+    else:
+        print('看了 %d 个 → 过数 %d 个 → 取前 %d 个给 AI 看' % (fn['看了'], fn['过数'], fn['给AI标注']))
 
 
 def packs(prefix):
@@ -264,11 +302,13 @@ def cmd_chao(a):
 def cmd_peijian(a):
     if a.online:
         rows = {}
-        for kw in (a.host, 'for ' + a.host):
-            args = {'keywords': kw, 'filter': {'region': 'US', 'day28_units_sold_range': {'min': 200}},
-                    'orderby': [{'field': 'day28_units_sold', 'order': 'desc'}]}
-            for r in fetch_pages(args, a.pages):
-                rows.setdefault(r['product_id'], r)
+        floor = load(os.path.join(HERE, '口径.json'))['大单品配件']['近28天销量至少']
+        for sales_range in ({'min': floor}, {'max': floor - 1}):
+            for kw in (a.host, 'for ' + a.host):
+                args = {'keywords': kw, 'filter': {'region': 'US', 'day28_units_sold_range': sales_range},
+                        'orderby': [{'field': 'day28_units_sold', 'order': 'desc'}]}
+                for r in fetch_pages(args, a.pages, required='min' in sales_range):
+                    rows.setdefault(r['product_id'], r)
         rows, src, words = list(rows.values()), 'FastMoss 在线 %s' % date.today(), [a.host]
     else:
         d = pick('大单品_', a.host)
@@ -299,7 +339,7 @@ def check_marks(method, cands, marks):
 
 
 def judge(method, c, m, K):
-    """一条候选 → (结论, 理由列表)。结论:能跟 / 待核 / 不跟。"""
+    """一条候选 → (结论, 理由列表)。"""
     no, ask = [], []
     if method == '抄竞品':
         if m['类'] == '品牌款':
@@ -337,6 +377,10 @@ def judge(method, c, m, K):
             ask.append('均价低于 %d 美元,履约费占比高,看能不能做组合装' % K[method]['均价至少_美元'])
     if no:
         return '不跟', no + ask
+    if method == '大单品配件' and c.get('内容小测候选'):
+        if m['卖家'] == '第三方':
+            return CONTENT_CANDIDATE, ['本款成交低、带货视频少,先查同形态视频和邻近需求'] + ask
+        return '待核', ask
     if ask:
         return '待核', ask
     return '能跟', ['过数、标签都没问题,下一步去 1688 找货算账']
@@ -349,9 +393,38 @@ def decide(data, marks, K):
         m = marks[c['id']]
         v, why = judge(method, c, m, K)
         rows.append(dict(c, 结论=v, 理由=';'.join(why), 标签=m, 选出方法=method))
-    order = {'能跟': 0, '待核': 1, '不跟': 2}
-    rows.sort(key=lambda r: order[r['结论']])
+    rows.sort(key=lambda r: VERDICTS.index(r['结论']))
     return rows
+
+
+def accessory_summary(rows, k):
+    third_party = {r['product_id']: r for r in rows
+                   if r['标签'].get('类') == '配件' and r['标签'].get('卖家') == '第三方'}
+    sold = sum(num(r['近28天销量']) > 0 for r in third_party.values())
+    floor = k['近28天销量至少']
+    passed_floor = sum(num(r['近28天销量']) >= floor for r in third_party.values())
+    worth = sum(r['结论'] == '能跟' for r in third_party.values())
+    content = sum(r['结论'] == CONTENT_CANDIDATE for r in third_party.values())
+    least = k['第三方配件至少几个才值得做']
+    return ('本次已标注第三方配件：有成交 %d 个（近 28 天至少 %d 件的有 %d 个）｜值得跟 %d 个｜内容小测候选 %d 个。'
+            '原成交线要求至少 %d 个达标，本次%s。'
+            % (sold, floor, passed_floor, worth, content, least, '已达到' if passed_floor >= least else '未达到'))
+
+
+def content_handoff():
+    tk = content_config()
+    if tk is None:
+        return ['找不到 亚马逊品转TK 的口径。把两个技能放回同一个套件，再生成小测计划。']
+    spec = importlib.util.spec_from_file_location('zhuantk', os.path.join(CONTENT_DIR, 'zhuantk.py'))
+    tk_skill = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tk_skill)
+    videos = tk['内容供给']['没人拍_同形态带货视频合计少于']
+    units = tk['站点']['US']['单款28天销量至少']
+    return [
+        '候选待核。先查同形态带货视频合计是否少于 %d 条，并找同需求、不同形态的邻近商品，佐证其近 28 天销量至少 %d 件。' % (videos, units),
+        '人答可拍三问：' + ' / '.join(tk_skill.SANWEN) + '。补齐实物适配、样品和核价后再决定开测。',
+        *tk_skill.small_test_steps(tk),
+    ]
 
 
 CSV_COLS = ['id', '结论', '理由', '选出方法', '标题', '均价', '近28天销量', '近7天销量', '带货视频数', '带货达人数',
@@ -368,8 +441,14 @@ def img_src(r):
 
 def report(data, rows):
     e = lambda x: html.escape(str(x if x is not None else '—'), quote=True)
-    cnt = {v: sum(r['结论'] == v for r in rows) for v in ('能跟', '待核', '不跟')}
+    cnt = {v: sum(r['结论'] == v for r in rows) for v in VERDICTS}
     fn = data['漏斗']
+    extra = []
+    if data['方法'] == '大单品配件':
+        k = load(os.path.join(HERE, '口径.json'))['大单品配件']
+        extra.append('<p>%s</p>' % e(accessory_summary(rows, k)))
+        if cnt[CONTENT_CANDIDATE]:
+            extra.append('<h2>内容小测</h2><ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in content_handoff()))
     body = []
     for r in rows:
         m = r['标签']
@@ -379,7 +458,7 @@ def report(data, rows):
         body.append(
             '<tr class="%s"><td>%s</td><td><b class="v">%s</b><br><small>%s</small></td><td>%s<br><small>%s</small>%s</td>'
             '<td class="n">$%s</td><td class="n">%s</td><td class="n">%s / %s</td><td class="n">%s</td><td>%s</td></tr>' % (
-                {'能跟': 'ok', '待核': 'ask', '不跟': 'no'}[r['结论']],
+                {'能跟': 'ok', CONTENT_CANDIDATE: 'ask', '待核': 'ask', '不跟': 'no'}[r['结论']],
                 '<img src="%s" alt="">' % e(src) if src else '没有图', e(r['结论']), e(r['理由']),
                 e(r['标题'][:110]), e(r['店铺']), ' · <a href="%s" target="_blank" rel="noopener">看竞品</a>' % e(link) if link else '',
                 e(r['均价']), e(r['近28天销量']), e(r['带货视频数']), e(r['带货达人数']), e(r['每条视频带几件']), e(note)))
@@ -390,10 +469,10 @@ def report(data, rows):
             'th,td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid #eee9dd}th{border:0;background:#faf8f3;font-size:13px;color:#5d574a;white-space:nowrap}'
             '.n{white-space:nowrap;font-variant-numeric:tabular-nums}img{width:84px;height:84px;object-fit:cover;border-radius:6px;display:block}small{color:#6d6759}'
             '.ok .v{color:#17683c}.ask .v{color:#8a5a00}.no .v{color:#8b8577}.no img{opacity:.45}a{color:#17683c}</style><main>'
-            '<h1>%s · %s</h1><p>看了 %s 个,过数 %s 个,AI 看了 %s 个:<b>能跟 %d</b>、待核 %d、不跟 %d。</p><p>数据:%s。「能跟」只代表值得去找货算账,不代表能赚钱。</p>'
+            '<h1>%s · %s</h1><p>看了 %s 个,过数 %s 个,AI 看了 %s 个:<b>能跟 %d</b>、待核 %d、不跟 %d。</p><p>数据:%s。「能跟」只代表值得去找货算账,不代表能赚钱。</p>%s'
             '<div class="w"><table><tr><th>图</th><th>结论</th><th>竞品</th><th>均价</th><th>28 天件数</th><th>视频 / 达人</th><th>每条视频带几件</th><th>%s</th></tr>%s</table></div></main></html>') % (
         e(data['方法']), e(data['名字']), e(data['方法']), e(data['名字']), fn['看了'], fn['过数'], fn['给AI标注'],
-        cnt['能跟'], cnt['待核'], cnt['不跟'], e(data['来源']), '视频里演什么' if data['方法'] == '抄竞品' else '配件类型', ''.join(body))
+        cnt['能跟'], cnt['待核'], cnt['不跟'], e(data['来源']), ''.join(extra), '视频里演什么' if data['方法'] == '抄竞品' else '配件类型', ''.join(body))
 
 
 def find_case(p):
@@ -417,7 +496,8 @@ def cmd_decide(a):
         for b in bad[:30]:
             print('  ' + b)
         sys.exit(2)
-    rows = decide(data, marks, load(os.path.join(HERE, '口径.json')))
+    K = load(os.path.join(HERE, '口径.json'))
+    rows = decide(data, marks, K)
     with open(os.path.join(folder, '选品表.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=CSV_COLS, extrasaction='ignore')
         w.writeheader()
@@ -425,16 +505,19 @@ def cmd_decide(a):
     with open(os.path.join(folder, '选品报告.html'), 'w', encoding='utf-8') as f:
         f.write(report(data, rows))
     fn = data['漏斗']
-    print('%s · %s:看了 %d 个 → 过数 %d 个 → AI 看了 %d 个' % (data['方法'], data['名字'], fn['看了'], fn['过数'], len(rows)))
-    for v in ('能跟', '待核', '不跟'):
+    print('%s · %s' % (data['方法'], data['名字']))
+    show_funnel(fn)
+    verdicts = VERDICTS if data['方法'] == '大单品配件' else ('能跟', '待核', '不跟')
+    for v in verdicts:
         g = [r for r in rows if r['结论'] == v]
         print('%s %d 个' % (v, len(g)))
         for r in g:
             print('  %s  $%s  28天 %s 件  %s\n      %s' % (r['id'], r['均价'], r['近28天销量'], r['标题'][:60], r['理由']))
     if data['方法'] == '大单品配件':
-        n = sum(r['标签'].get('类') == '配件' and r['标签'].get('卖家') == '第三方' for r in rows)
-        least = load(os.path.join(HERE, '口径.json'))['大单品配件']['第三方配件至少几个才值得做']
-        print('这个大单品:前 %d 个里有 %d 个第三方配件卖过 200 件 → %s' % (len(rows), n, '有人给它买配件' if n >= least else '太少,换一个大单品'))
+        print(accessory_summary(rows, K['大单品配件']))
+        if any(r['结论'] == CONTENT_CANDIDATE for r in rows):
+            for item in content_handoff():
+                print('  ' + item)
     print('报告(双击打开):%s' % os.path.abspath(os.path.join(folder, '选品报告.html')))
 
 

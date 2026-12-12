@@ -196,12 +196,78 @@ def dossier(case, loud=True):
     for item in rule()["必有项目"]:
         if not any(item in str(x.get("项目", "")) for x in d.get("事实", [])):
             bad.append("事实里少了「%s」这一项，没有就写一条状态「缺」" % item)
+    d["待办"] = knowledge(case, d, bad)
     if loud:
         n = {s: sum(x["状态"] == s for x in d["事实"]) for s in STATES}
         print("事实：" + "，".join("%s %d 条" % (s, n[s]) for s in STATES) + "；原话 %d 条" % len(good))
         for b in bad:
             print("  ✗ " + b)
+        for t in d["待办"]:
+            print("  · " + t)
     return d, bad
+
+
+def knowledge(case, d, bad):
+    """知识库的几段：定位、买家问题、关键词、竞品、素材、平台。写错了进 bad，还没做的进待办（待办不算错）。"""
+    todo, F, V = [], {x.get("编号") for x in d.get("事实", [])}, {v.get("编号") for v in d.get("原话", [])}
+    Q = {q.get("编号") for q in d.get("买家问题", [])}
+    lost = lambda refs: [r for r in (refs or []) if r not in F | V | Q]
+    pos = d.get("定位") or {}
+    names = [c.get("名") for c in pos.get("候选", [])]
+    for c in pos.get("候选", []):
+        miss = [k for k in ("谁", "在哪", "最怕", "凭什么") if not str(c.get(k) or "").strip()]
+        if miss:
+            bad.append("定位「%s」少了：%s" % (c.get("名"), "、".join(miss)))
+        if not c.get("依据") or lost(c.get("依据")):
+            bad.append("定位「%s」的依据要写 F / V / Q 编号，而且要在档案里有%s" % (c.get("名"), "（没找到 %s）" % "、".join(lost(c["依据"])) if c.get("依据") and lost(c["依据"]) else ""))
+    if names and not pos.get("选定"):
+        todo.append("定位还没圈：候选 %s，要负责人选一个" % "、".join(map(str, names)))
+    elif pos.get("选定") and pos["选定"] not in names:
+        bad.append("定位选的「%s」不在候选里" % pos["选定"])
+    seen = set()
+    for q in d.get("买家问题", []):
+        i = q.get("编号", "")
+        if not re.fullmatch(r"Q-\d+", i) or i in seen:
+            bad.append("买家问题编号「%s」不对或重复，要写成 Q-01 这样" % i)
+        seen.add(i)
+        if q.get("文件") and q.get("文件") != SAID:
+            t = source(d, q["文件"])
+            if t is None:
+                bad.append("%s 的来源文件「%s」不在材料里" % (i, q["文件"]))
+            elif q.get("摘录") and flat(q["摘录"]) not in t:
+                bad.append("%s 的摘录在「%s」里找不到，要原样抄" % (i, q["文件"]))
+        if lost(q.get("依据")):
+            bad.append("%s 的依据 %s 在档案里没有" % (i, "、".join(lost(q["依据"]))))
+        if not [r for r in q.get("依据") or [] if r in F]:
+            todo.append("%s「%s」还没有事实能答，记进「没定的事」去补" % (i, q.get("问题")))
+    for k in d.get("关键词", []):
+        t = source(d, k.get("文件"))
+        if t is None:
+            bad.append("关键词「%s」的来源文件「%s」不在材料里" % (k.get("词"), k.get("文件")))
+        elif flat(k.get("词")) not in t:
+            bad.append("关键词「%s」在「%s」里找不到" % (k.get("词"), k.get("文件")))
+        elif k.get("流量") not in (None, "") and str(k["流量"]) not in t:
+            bad.append("关键词「%s」的流量 %s 在「%s」里找不到" % (k.get("词"), k["流量"], k.get("文件")))
+    for c in d.get("竞品", []):
+        if not c.get("谁") or not (c.get("没答的问题") or c.get("被差评打脸的话")):
+            bad.append("竞品「%s」要写清是谁，再写它没答的问题或被差评打脸的话" % c.get("谁"))
+        if c.get("文件") and source(d, c["文件"]) is None:
+            bad.append("竞品「%s」的来源文件「%s」不在材料里" % (c.get("谁"), c["文件"]))
+    for m in d.get("素材", []):
+        if not (case / str(m.get("文件"))).is_file():
+            bad.append("素材「%s」在 %s 里找不到" % (m.get("文件"), case.name))
+        if m.get("能不能用") not in ("自有", "只看构图", "不能用"):
+            bad.append("素材「%s」的「能不能用」只能写 自有 / 只看构图 / 不能用" % m.get("文件"))
+    need = rule().get("平台必备", {})
+    for p in d.get("平台", []):
+        key = next((k for k in need if not k.startswith("_") and k in p), None)
+        if key is None:
+            todo.append("平台「%s」没有对应的必备清单，口径.json 里加一条" % p)
+            continue
+        miss = [n for n in need[key] if not d.get(n)]
+        if miss:
+            todo.append("要做%s，还缺：%s" % (p, "、".join(miss)))
+    return todo
 
 
 def judge(text, refs, d, also="", photo=False):
@@ -243,7 +309,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}th,td{b
 .tag{display:inline-block;border-radius:5px;padding:1px 8px;font-size:13px;white-space:nowrap;background:#e9eeeb}.ok{background:#d5efd9;color:#10562a}.wait{background:#fff0c7;color:#6d4a00}.no{background:#fbdcd8;color:#8a1c10}
 .mute{color:#5d6c65;font-size:14px}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2dc;border-radius:10px;padding:14px}img,video{max-width:100%;border-radius:6px}"""
 E_ = lambda s: html.escape(str(s if s is not None else "")).replace("\n", "<br>")
-COLOR = {"能用": "ok", "已确认": "ok", "过": "ok", "齐": "ok", "先验证": "wait", "供应商说": "wait", "退回": "no", "缺": "no", "重出": "no"}
+COLOR = {"能答": "ok", "能用": "ok", "已确认": "ok", "过": "ok", "齐": "ok", "先验证": "wait", "供应商说": "wait", "退回": "no", "缺": "no", "重出": "no"}
 
 
 def tag(s):
@@ -269,10 +335,38 @@ def market(d):
 
 
 def dossier_html(d):
+    h = ""
+    if d.get("平台"):
+        need = rule().get("平台必备", {})
+        rows = []
+        for p in d["平台"]:
+            key = next((k for k in need if not k.startswith("_") and k in p), None)
+            miss = [n for n in need.get(key, []) if not d.get(n)]
+            rows.append([p, Raw(tag("齐") if key and not miss else tag("缺")), "还缺：" + "、".join(miss) if miss else ("口径.json 里没有这个平台的清单" if not key else "")])
+        h += "<h2>要卖到哪</h2>" + table(["平台", "齐不齐", "说明"], rows)
+    if d.get("待办"):
+        h += "<div class='box'><b>还要人做的</b><br>" + "<br>".join(E_(t) for t in d["待办"]) + "</div>"
+    pos = d.get("定位") or {}
+    if pos.get("候选"):
+        h += "<h2>定位</h2>" + ("<p><b>选定：%s</b>　%s</p>" % (E_(pos["选定"]), E_(pos.get("一句话"))) if pos.get("选定") else "<p class='mute'>还没圈，下面是候选。</p>")
+        h += table(["候选", "谁", "在哪", "最怕", "凭什么", "依据"], [[c.get("名"), c.get("谁"), c.get("在哪"), c.get("最怕"), c.get("凭什么"), " ".join(c.get("依据") or [])] for c in pos["候选"]])
+    return h + dossier_rest(d)
+
+
+def dossier_rest(d):
     rows = [[x["编号"], x.get("项目"), x.get("值") or "—", Raw(tag(x["状态"])), ("%s：%s（%s）" % (x["确认"]["谁"], x["确认"]["怎么确认的"], x["确认"]["日期"])) if x.get("确认") else "%s　%s" % (x.get("文件") or "", x.get("摘录") or "")] for x in d["事实"]]
     h = "<h2>事实</h2>" + table(["编号", "项目", "值", "状态", "从哪来"], rows)
     h += ("<h2>真实价格</h2>" + market(d)) if d.get("行情") else ""
     h += "<h2>买家原话</h2>" + table(["编号", "在说什么", "原文", "中文", "星级"], [[v["编号"], v.get("说的是"), v["原文"], v.get("中文"), v.get("星级")] for v in d["原话"]])
+    if d.get("买家问题"):
+        F = {x["编号"]: x for x in d["事实"]}
+        h += "<h2>买家会问什么</h2>" + table(["编号", "问题", "从哪来", "能答吗", "在哪答"], [[q.get("编号"), q.get("问题"), q.get("来源") or q.get("文件"), Raw(tag("能答") if any(r in F and F[r]["状态"] == "已确认" for r in q.get("依据") or []) else tag("先验证") if any(r in F and F[r]["状态"] == "供应商说" for r in q.get("依据") or []) else tag("缺")), q.get("在哪答")] for q in d["买家问题"]])
+    if d.get("关键词"):
+        h += "<h2>关键词</h2>" + table(["词", "流量", "意图", "从哪来"], [[k.get("词"), k.get("流量"), k.get("意图"), "%s　%s" % (k.get("日期") or "", k.get("来源") or k.get("文件"))] for k in d["关键词"]])
+    if d.get("竞品"):
+        h += "<h2>竞品</h2>" + table(["谁", "在哪卖", "它没答的问题", "被差评打脸的话"], [[c.get("谁"), c.get("平台"), c.get("没答的问题"), c.get("被差评打脸的话")] for c in d["竞品"]])
+    if d.get("素材"):
+        h += "<h2>素材</h2>" + table(["文件", "是什么", "能不能用"], [[m.get("文件"), m.get("是什么"), Raw(tag({"自有": "能用", "只看构图": "先验证", "不能用": "退回"}.get(m.get("能不能用"), "")) + " " + E_(m.get("能不能用")))] for m in d["素材"]])
     if d.get("没定的事"):
         h += "<h2>没定的事</h2>" + table(["要确认什么", "为什么要紧", "谁、怎么做"], [[x.get("要确认"), x.get("为什么"), x.get("怎么做")] for x in d["没定的事"]])
     return h
@@ -309,7 +403,7 @@ def new(a):
 def check(a):
     c = folder(a.case)
     d, bad = dossier(c)
-    webpage(c / "产品档案.html", d["品名"] + " · 产品档案", "<h1>%s · 产品档案</h1><p class='mute'>%s。只有「已确认」的，才能直接写上商品页。</p>%s" % (E_(d["品名"]), E_(d["站点"]), dossier_html(d)))
+    webpage(c / "产品档案.html", d["品名"] + " · 产品档案", "<h1>%s · 产品档案</h1><p class='mute'>%s。只有「已确认」的，才能直接写上商品页和 Listing。%s</p>%s" % (E_(d["品名"]), E_("、".join(d.get("平台") or [d["站点"]])), "<br>" + E_(d["说明"]) if d.get("说明") else "", dossier_html(d)))
     print("%s：%s" % ("有 %d 处要改" % len(bad) if bad else "✓ 档案核对通过", c / "产品档案.html"))
     sys.exit(1 if bad else 0)
 
