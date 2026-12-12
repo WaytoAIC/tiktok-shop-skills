@@ -560,7 +560,7 @@ def suanyidan(j):
     ads, gm = left - goal, left / P
     add = sum(r["数"] for r in rs if r["怎么收"] == "占采购")
     cap = (cost(buy) * (1 + add) + ads) / (1 + add) * (rate if buy["怎么收"] == "每单_人民币" else 1)
-    M = lambda x: "{:,.2f}".format(x) if P < 1000 else "{:,.0f}".format(x)
+    M = lambda x: "{:,.2f}".format(round(x, 2) + 0.0) if P < 1000 else "{:,.0f}".format(round(x) + 0.0)  # + 0.0：不显示「-0」
     j.h("结果", table(["算什么", "数", "怎么来的"], [["不投广告，一单剩", "%s %s" % (M(left), cur), "售价减掉下面所有费用"], ["不投广告的利润率", "%.1f%%" % (gm * 100), "剩的 ÷ 售价"], ["想留的利润", M(goal), "你填的" if isinstance(d.get("想留的利润"), (int, float)) else "按售价的 %d%%" % (k["目标净利率"] * 100)], [Raw("<b>一单最多花多少广告费</b>"), Raw("<b>%s</b>" % (M(ads) if ads > 0 else "没有空间")), "一单剩的 减 想留的"], ["保本 ROI", "%.2f" % (1 / gm) if gm > 0 else "投多少亏多少", "1 ÷ 不投广告的利润率"], ["留够利润，ROI 至少要到", "%.2f" % (P / ads) if ads > 0 else "到不了", "售价 ÷ 最多能花的广告费。后台的目标 ROI 往这个数上设"], ["进价最高", ("%.2f 元" % cap if buy["怎么收"] == "每单_人民币" else M(cap) + " " + str(cur)) if cap > 0 else "白送也不够", "一分广告不投，还能留住想留的利润"]]))
     rows = [[r["项目"], M(cost(r)), "%.1f%%" % (cost(r) / P * 100), M(sum(cost(x) for x in rs) - sum(cost(x, 1.2, r) for x in rs)), "%s %g" % (r["怎么收"].replace("_", "，"), r["数"]), r["来源"]] for r in rs]
     j.h("每一块钱去哪了", table(["项目", "一单多少（%s）" % cur, "占售价", "它涨两成，一单少赚", "怎么收", "来源"], sorted(rows, key=lambda x: -float(x[1].replace(",", "")))))

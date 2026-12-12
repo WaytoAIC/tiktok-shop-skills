@@ -140,7 +140,7 @@ function calc(d) {
   const add = rs.filter(r => r["怎么收"] === "占采购").reduce((a, r) => a + r["数"], 0);
   const capFor = want => (cost(buy) * (1 + add) + (left - want)) / (1 + add) * (R ? rate : 1);
   const cap = (cost(buy) * (1 + add) + ads) / (1 + add) * (R ? rate : 1);
-  const M = x => comma(fixed(x, P < 1000 ? 2 : 0));
+  const M = x => comma(fixed(x, P < 1000 ? 2 : 0).replace(/^-(0(\.0+)?)$/, "$1"));  // 和 kit.py 一样：四舍五入成 0 的不带负号
   const capText = c => c > 0 ? (R ? fixed(c, 2) + " 元" : M(c) + " " + cur) : "白送也不够";
   Object.assign(o, {P, cur, R, buy, rate, add, total, left, goal, ads, gm, cap, mine, M, capFor, capText});
   o.text = {
