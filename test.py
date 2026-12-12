@@ -22,8 +22,8 @@ for p in skills:
     for f in re.findall(r"(?:示例材料|小技能|商品页与复刻|选品|评论闭环|亚马逊品转TK)/[^\s`\"，。）<*]+\.(?:csv|py|md|vtt)", t):
         if "结果/" not in f and not (R / f).is_file():
             bad.append("%s 里写的 %s 不存在" % (p.relative_to(R), f))
-if len(names) != 27 or len(set(names)) != 27:
-    bad.append("应该有 27 个不重名的技能，现在 %d 个" % len(set(names)))
+if len(names) != 28 or len(set(names)) != 28:
+    bad.append("应该有 28 个不重名的技能，现在 %d 个" % len(set(names)))
 for p in R.rglob("*.json"):
     if ".git" not in p.parts and "结果" not in p.parts:
         try:

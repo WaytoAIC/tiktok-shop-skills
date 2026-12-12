@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 27 个技能挂到 AI 助手的技能文件夹里。先 clone 本仓，再在仓里跑：
+"""把 28 个技能挂到 AI 助手的技能文件夹里。先 clone 本仓，再在仓里跑：
 
   python install.py --target claude            Claude Code
   python install.py --target codex             Codex
@@ -37,7 +37,7 @@ def unlink(p):
 
 
 def main():
-    a = argparse.ArgumentParser(description="把 27 个技能挂到 AI 助手的技能文件夹里")
+    a = argparse.ArgumentParser(description="把 28 个技能挂到 AI 助手的技能文件夹里")
     a.add_argument("--target", choices=list(HOME), default="claude")
     a.add_argument("--dest")
     a.add_argument("--remove", action="store_true")

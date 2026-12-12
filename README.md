@@ -66,11 +66,11 @@
 
 # TikTok Shop 技能包 · TikTok Shop Agent Skills
 
-27 个给 AI 助手用的技能（Codex / Claude Code / OpenClaw），从选品、核价、产品知识库、商品页、内容到评论复盘。每个技能干一件事，你给材料，它出一张网页或一张表。
+28 个给 AI 助手用的技能（Codex / Claude Code / OpenClaw），从选品、核价、专利查询、产品知识库、商品页、内容到评论复盘。每个技能干一件事，你给材料，它出一张网页或一张表。
 
 **AI 起草，脚本查数和算账，你拍板。** 编的原话、对不上的数字、没依据的卖点，脚本会退回。没有一个技能会替你发消息、下单或上架。
 
-## 27 个技能
+## 28 个技能
 
 | 环节 | 技能 | 做什么 | 另外要有 |
 |---|---|---|---|
@@ -81,9 +81,10 @@
 |  | [手上资源找品](小技能/手上资源找品/SKILL.md) | 从手上的工厂、材料、工序出发想品 | 不用 |
 | 核价和算账 | [1688查价-轻量版](1688查价/SKILL.md) | 找 1688 同款，定采购成本 | sorftime |
 |  | [1688询价比价](小技能/1688询价比价/SKILL.md) | 几家供应商的报价换成同一口径 | 不用 |
-|  | [算一单](小技能/算一单/SKILL.md) | 一单剩多少、保本 ROI、最高进价 | 不用 |
+|  | [算一单](小技能/算一单/SKILL.md) | 一单剩多少、保本 ROI、最高进价。不用 AI 也行：双击 [计算器.html](小技能/算一单/计算器.html) 填数就出 | 不用 |
 |  | [起步亏损线](小技能/起步亏损线/SKILL.md) | 备多少现金、能测几款、亏到多少停 | 不用 |
 | 拿货前检查 | [侵权禁售初筛](小技能/侵权禁售初筛/SKILL.md) | 照图和文字查八类风险 | 不用 |
+|  | [专利与侵权查询](小技能/专利与侵权查询/SKILL.md) | 初筛有风险以后，去免费的官方库查外观专利、功能专利和商标，摆出证据；有专利风险的毛利门槛提到 60% | 不用（付费库可选） |
 |  | [拿样验货单](小技能/拿样验货单/SKILL.md) | 照差评列验货项，能打印 | 不用 |
 |  | [微改良方案](小技能/微改良方案/SKILL.md) | 从买家原话里找小改动 | 不用 |
 | 商品页 | [产品知识库](商品页与复刻/产品知识库/SKILL.md) | 一个品建一份知识库，亚马逊和 TikTok 共用：事实谁确认过、买家问题、关键词、竞品、定位，各平台还缺什么 | 不用 |
@@ -133,13 +134,15 @@ cd tiktok-shop-skills && python3 install.py --target codex
 - **示例全是自编的。** 评论、商品、价格、达人都不是真的，图是 AI 生成的，只用来试流程。`选品`、`亚马逊品转TK`、`1688查价` 的离线包也一样，真做要接你自己的数据账号。
 - **门槛是起步值。** 都在各文件夹的 `口径.json`，按你的品和站点改。选品和转 TK 的门槛只按美区定。
 - **费率不带默认值。** 平台佣金、运费会变，自己查当天的填进去。
-- **初筛不是法律意见。** 侵权、禁限售、认证要自己再查。
+- **初筛和专利查询都不是法律意见。** AI 只有历史知识，专利每个月都在更新，查出来的只当线索；要备货，找专业的知识产权代理人。
 
 ## 验证到哪
 
 - 每次改动，Windows、Mac、Linux 上自动跑测试，`python test.py` 可以自己跑。
 - 测试管脚本算得对不对、拦不拦得住，不管 AI 写得好不好。
 - 「爆款复刻」的生成视频这一步，测试里用的是假服务器，没有用这个技能真交过片。
+- 「专利与侵权查询」的示例没有真打开库查，链接要自己点；测试只管它拦不拦得住编的专利号、不是官方的链接、没查完就说能做。
+- `计算器.html` 和 `kit.py` 用水杯示例加两百多组随机数逐位对过（Node 跑的，不在 `test.py` 里）。
 - `tiktok-data-channels` 里，接口目录标了 `ok` 的才真调通过（2026-12-10），会改店铺的接口一个都没执行过。
 
 ## 相关仓库
@@ -151,7 +154,7 @@ cd tiktok-shop-skills && python3 install.py --target codex
 
 ## English
 
-27 agent skills for TikTok Shop sellers: product sourcing, costing, a product knowledge base shared with Amazon, pre-order checks, listings, short-video content, creator and customer replies, and review follow-up. Skill instructions and output are in Chinese; buyer-facing copy is produced in English, Vietnamese, Thai and other languages.
+28 agent skills for TikTok Shop sellers: product sourcing, costing, patent and trademark checks against free official databases, a product knowledge base shared with Amazon, pre-order checks, listings, short-video content, creator and customer replies, and review follow-up. Skill instructions and output are in Chinese; buyer-facing copy is produced in English, Vietnamese, Thai and other languages.
 
 The AI drafts. Scripts verify quotes, check numbers and do the math. You decide. No skill sends messages, places orders or publishes listings.
 
@@ -160,6 +163,8 @@ git clone https://github.com/WaytoAIC/tiktok-shop-skills.git && cd tiktok-shop-s
 ```
 
 Targets: `codex`, `claude`, `openclaw`. Skills are linked, not copied, because they share scripts, so keep the repo in place. Needs Python 3.8+; run `python3 test.py` to check your setup.
+
+`小技能/算一单/计算器.html` is an offline cost calculator that uses the same formulas as the script. The patent check is not legal advice.
 
 All samples (reviews, products, prices, creators) are made up, and images are AI-generated. Live product data needs your own FastMoss, sorftime, Ziniao or TikHub account. Thresholds are starting points tuned for the US market. The video-generation step in 爆款复刻 has only been tested against a mock server.
 

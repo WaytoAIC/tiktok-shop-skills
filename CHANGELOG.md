@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.3.0 - 2026-12-12
+
+- 新增「专利与侵权查询」：接在「侵权禁售初筛」后面，去 Google Patents、WIPO、USPTO、TMview / DesignView 和东南亚各国知识产权局这些免费官方库查外观专利、功能专利和商标，摆出检索式、命中的号和链接；没打开的库不许写命中，号要和链接对得上；付费库比对可选；有专利风险的毛利门槛从 40% 提到 60%（经验值）。不是法律意见。
+- 「算一单」加离线计算器 `小技能/算一单/计算器.html`：双击就开，算法和 kit.py 一样，带倒推最高进价和专利风险开关。
+- 自动测试里装技能的个数改成 28（v0.2.0 时还写着 26，那次自动测试没过）。
+- New: patent and infringement check skill (free official databases, evidence table, no invented patent numbers). Offline cost calculator page for 算一单, same formulas as kit.py.
+
 ## v0.2.0 - 2026-12-12
 
 - 新增「产品知识库」：一个品建一份，亚马逊和 TikTok 共用，脚本核对出处并列出各平台还缺什么。真实案例（地垫、香水分装瓶）在 WaytoAIC/tiktok-product-card。

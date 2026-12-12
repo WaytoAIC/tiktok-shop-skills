@@ -24,6 +24,6 @@ jobs:
       - name: install and remove
         run: |
           python install.py --dest skills-test
-          python -c "import pathlib; n = len(list(pathlib.Path('skills-test').glob('*/SKILL.md'))); print(n); assert n == 26"
+          python -c "import pathlib; n = len(list(pathlib.Path('skills-test').glob('*/SKILL.md'))); print(n); assert n == 28"
           python install.py --dest skills-test --remove
-          python -c "import pathlib; assert not list(pathlib.Path('skills-test').iterdir()); assert len([p for p in pathlib.Path('.').rglob('SKILL.md')]) == 26"
+          python -c "import pathlib; assert not list(pathlib.Path('skills-test').iterdir()); assert len([p for p in pathlib.Path('.').rglob('SKILL.md')]) == 28"

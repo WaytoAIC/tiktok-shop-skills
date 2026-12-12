@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算一单 · 计算器</title>
+<style>
+body{margin:0;background:#f6f8f5;color:#17231f;font:16px/1.6 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 60px}
+h1{color:#00463c;margin:0 0 4px;font-size:26px}h2{color:#00463c;margin:30px 0 10px;font-size:19px}
+.mute{color:#5d6c65;font-size:14px}.f{color:#5d6c65;font-size:13px;margin-top:2px}
+.box{background:#fff;border:1px solid #d9e2dc;border-radius:10px;padding:14px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px}
+label{display:block;font-size:14px;color:#33443d}
+input,select{box-sizing:border-box;width:100%;font:inherit;font-size:15px;padding:7px 9px;border:1px solid #c9d5cd;border-radius:7px;background:#fff;color:#17231f}
+input:focus,select:focus{outline:2px solid #9bd36a;border-color:#9bd36a}
+input.miss{border-color:#d98a80;background:#fff7f6}input.miss::placeholder{color:#b0402f}
+.fee{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf1ee}
+.fee:last-child{border-bottom:0}.fee>*{min-width:0}.fee .n{flex:2 1 150px}.fee .k{flex:1 1 130px}.fee .v{flex:1 1 90px}.fee .s{flex:3 1 180px}
+.fee button{flex:0 0 auto}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #b9cbbf;border-radius:7px;background:#e6f5c8;color:#00463c;cursor:pointer}
+button.x{background:#fff;color:#8a1c10;border-color:#e3c3be;padding:6px 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{border:1px solid #d9e2dc;padding:8px 10px;text-align:left;vertical-align:top}th{background:#e6f5c8;color:#00463c;white-space:nowrap}
+td.num{white-space:nowrap;font-size:16px}b.big{font-size:18px}
+.tag{display:inline-block;border-radius:5px;padding:1px 8px;font-size:13px;white-space:nowrap}.ok{background:#d5efd9;color:#10562a}.wait{background:#fff0c7;color:#6d4a00}.no{background:#fbdcd8;color:#8a1c10}
+.warn{background:#fff7f6;border-color:#ecc6c0}.lead{font-size:17px;font-weight:600;color:#00463c}
+.inline{display:inline-block;width:5.5em;margin:0 4px}
+.switch{display:flex;gap:8px;align-items:center;font-size:15px;color:#17231f}.switch input{width:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>算一单 · 计算器</h1>
+<p class="mute">填数就出结果。不联网，填的数不会传出去。算法和 <code>kit.py</code> 的「算一单」一样；打开时填的是示例里的硅胶折叠水杯。</p>
+
+<h2>这一单</h2>
+<div class="box grid">
+<label>品名<input id="品名"></label>
+<label>币种<input id="币种" placeholder="美元、越南盾…"></label>
+<label>实收售价（扣完折扣，买家付的）<input id="实收售价" inputmode="decimal" placeholder="缺"></label>
+<label>汇率：1 个当地币换多少人民币<input id="汇率_人民币每单位" inputmode="decimal" placeholder="费用里有人民币才要填"></label>
+<label>汇率哪来的<input id="汇率来源" placeholder="例如 当天银行牌价"></label>
+<label>带包装重量（公斤）<input id="带包装重量_公斤" inputmode="decimal" placeholder="有按公斤收的才要填"></label>
+<label>一单想留的利润（当地币）<input id="想留的利润" inputmode="decimal" placeholder="空着按售价的 15%"></label>
+</div>
+
+<h2>费用</h2>
+<p class="mute">一行一笔：采购一行，佣金、退货、尾程配送各至少一行。比例写小数，6% 写 0.06（写 6% 也认）。不知道的空着，会显示「缺」，不当 0 算。广告费不要写，下面倒算它最多能花多少。</p>
+<div class="box" id="fees"></div>
+<p><button id="add">加一行</button> <button id="reset">换回水杯示例</button> <button id="clear">清空重填</button></p>
+
+<h2>结果</h2>
+<div id="out"></div>
+
+<h2>倒推最高进价</h2>
+<div class="box" id="backbox">想留<input id="目标净利率" class="inline" inputmode="decimal" value="15">% 的净利，一分广告不投，拿货最多给：<div id="back"></div></div>
+
+<h2>专利风险</h2>
+<div class="box">
+<label class="switch"><input type="checkbox" id="专利"> 这个品有专利风险，或者还没查完</label>
+<div id="patent"></div>
+</div>
+
+<h2>每一块钱去哪了</h2>
+<div id="where"></div>
+<p class="f">一单多少：占售价 = 售价 × 比例；每单_人民币 = 数 ÷ 汇率；每公斤_人民币 = 数 × 带包装重量 ÷ 汇率；占采购 = 采购折成当地币 × 比例。「它涨两成」：只让这一项涨 20%，一单少赚多少（采购涨，按采购收的那几项跟着涨）。</p>
+
+<p class="mute">没算进来：房租、工资、软件费。活动叠券以后售价会变，变了要重算。</p>
+</main>
+
+<script id="calc">
+// 算法照抄 kit.py 的 suanyidan()，改这里要同时改 kit.py，再跑 考卷.py。
+const K = {"目标净利率": 0.15, "无风险": 0.4, "有风险": 0.6};
+const KINDS = ["占售价", "每单_当地币", "每单_人民币", "每公斤_人民币", "占采购"];
+const GUESS = /假设|估|猜|大概/;
+const isNum = x => typeof x === "number" && isFinite(x);
+
+// Python 的 "%.2f"：正好在一半时取偶数（0.125 → 0.12），其余和 toFixed 一样
+function fixed(x, f) {
+  const neg = x < 0 || Object.is(x, -0), t = Math.abs(x), z = t * Math.pow(2, f + 1);
+  let s = t.toFixed(f);
+  if (Number.isInteger(z) && z % 2 === 1) {
+    const p = Math.pow(10, f), lo = Math.floor(t * p);
+    s = ((lo % 2 === 0 ? lo : lo + 1) / p).toFixed(f);
+  }
+  return (neg ? "-" : "") + s;
+}
+// Python 的 "{:,.2f}"：千分位
+function comma(s) {
+  const neg = s[0] === "-", body = neg ? s.slice(1) : s, [a, b] = body.split(".");
+  return (neg ? "-" : "") + a.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (b !== undefined ? "." + b : "");
+}
+// Python 的 "%g"
+function g(x) {
+  if (x === 0) return Object.is(x, -0) ? "-0" : "0";
+  const [m, e] = x.toExponential(5).split("e"), n = parseInt(e, 10);
+  if (n < -4 || n >= 6) return m.replace(/\.?0+$/, "") + "e" + (n < 0 ? "-" : "+") + String(Math.abs(n)).padStart(2, "0");
+  const s = x.toFixed(Math.max(0, 5 - n));
+  return s.indexOf(".") >= 0 ? s.replace(/\.?0+$/, "") : s;
+}
+
+function calc(d) {
+  const o = {bad: [], miss: [], todo: []};
+  const P = d["实收售价"], cur = String(d["币种"] ?? ""), rate = d["汇率_人民币每单位"], kg = d["带包装重量_公斤"];
+  if (!isNum(P) || P <= 0) { o.stop = "「实收售价」要是大于 0 的数：扣完折扣以后买家付的钱"; return o; }
+  const rs = d["费用"] || [];
+  if (rs.length < 3 || rs.length > 20) o.bad.push("「费用」要 3 到 20 行，现在 " + rs.length + " 行");
+  rs.forEach((r, i) => {
+    if (!String(r["项目"] ?? "").trim()) o.bad.push("「费用」第 " + (i + 1) + " 行没写「项目」");
+    if (!KINDS.includes(r["怎么收"])) o.bad.push("「费用」第 " + (i + 1) + " 行的「怎么收」只能是 " + KINDS.join(" / "));
+  });
+  o.miss = rs.filter(r => !isNum(r["数"])).map(r => r["项目"]);
+  const cn = rs.some(r => KINDS.slice(2).includes(r["怎么收"]));
+  if (cn && (!isNum(rate) || rate <= 0)) o.miss.push("汇率_人民币每单位");
+  if (rs.some(r => r["怎么收"] === "每公斤_人民币") && (!isNum(kg) || kg <= 0)) o.miss.push("带包装重量_公斤");
+  const names = rs.map(r => String(r["项目"] ?? ""));
+  if (names.filter(n => n.includes("采购")).length !== 1) o.bad.push("费用里要有一行、也只有一行项目名带「采购」");
+  for (const w of ["佣金", "退货"]) if (!names.some(n => n.includes(w))) o.bad.push("少了「" + w + "」这一项；真的没有就写 0，来源写清为什么");
+  if (!names.some(n => /尾程|履约|配送|派送|末端/.test(n))) o.bad.push("少了「尾程配送」这一项：从当地仓送到买家手上的钱谁出？你出（包括平台从回款里代扣）就填实际金额，买家出就写 0；不知道就空着");
+  for (const r of rs) {
+    if (["占售价", "占采购"].includes(r["怎么收"]) && isNum(r["数"]) && !(0 <= r["数"] && r["数"] < 1)) o.bad.push(r["项目"] + " 是比例，6% 写 0.06");
+    else if (isNum(r["数"]) && r["数"] < 0) o.bad.push(r["项目"] + " 不能是负数");
+    if (/广告|投流/.test(String(r["项目"]))) o.bad.push("广告费不要写进费用，下面会倒算它最多能花多少");
+  }
+  if (o.miss.length || o.bad.length) return o;
+
+  const buy = rs.find(r => String(r["项目"]).includes("采购")), R = buy["怎么收"] === "每单_人民币";
+  const cost = (r, up = 1, who = null) => {
+    const x = r["数"] * (who === r ? up : 1);
+    const b = buy["数"] * (who === buy ? up : 1) / (R ? rate : 1);
+    return {"占售价": P * x, "每单_当地币": x, "每单_人民币": x / (rate || 1), "每公斤_人民币": x * (kg || 0) / (rate || 1), "占采购": b * x}[r["怎么收"]];
+  };
+  const total = rs.reduce((a, r) => a + cost(r), 0);
+  const left = P - total;
+  const mine = isNum(d["想留的利润"]);
+  const goal = mine ? d["想留的利润"] : P * K["目标净利率"];
+  const ads = left - goal, gm = left / P;
+  const add = rs.filter(r => r["怎么收"] === "占采购").reduce((a, r) => a + r["数"], 0);
+  const capFor = want => (cost(buy) * (1 + add) + (left - want)) / (1 + add) * (R ? rate : 1);
+  const cap = (cost(buy) * (1 + add) + ads) / (1 + add) * (R ? rate : 1);
+  const M = x => comma(fixed(x, P < 1000 ? 2 : 0));
+  const capText = c => c > 0 ? (R ? fixed(c, 2) + " 元" : M(c) + " " + cur) : "白送也不够";
+  Object.assign(o, {P, cur, R, buy, rate, add, total, left, goal, ads, gm, cap, mine, M, capFor, capText});
+  o.text = {
+    "不投广告，一单剩": M(left) + " " + cur,
+    "不投广告的利润率": fixed(gm * 100, 1) + "%",
+    "想留的利润": M(goal),
+    "一单最多花多少广告费": ads > 0 ? M(ads) : "没有空间",
+    "保本 ROI": gm > 0 ? fixed(1 / gm, 2) : "投多少亏多少",
+    "留够利润，ROI 至少要到": ads > 0 ? fixed(P / ads, 2) : "到不了",
+    "进价最高": capText(cap)
+  };
+  o.goalHow = mine ? "你填的" : "按售价的 " + Math.trunc(K["目标净利率"] * 100) + "%";
+  o.rows = rs.map(r => [r["项目"], M(cost(r)), fixed(cost(r) / P * 100, 1) + "%", M(rs.reduce((a, x) => a + cost(x), 0) - rs.reduce((a, x) => a + cost(x, 1.2, r), 0)), r["怎么收"].split("_").join("，") + " " + g(r["数"]), r["来源"] ?? ""])
+    .map((x, i) => [x, i]).sort((a, b) => (-parseFloat(a[0][1].replace(/,/g, ""))) - (-parseFloat(b[0][1].replace(/,/g, ""))) || a[1] - b[1]).map(x => x[0]);
+  for (const r of rs) if (GUESS.test(String(r["来源"] ?? ""))) o.todo.push(r["项目"] + " 是估的（" + r["来源"] + "），问到真数再算一次");
+  let v = left <= 0 ? "不投广告都在亏" : ads <= 0 ? "剩 " + M(left) + "，不够你想留的利润" : "一单最多能花 " + M(ads) + " " + cur + " 广告费，保本 ROI " + fixed(1 / gm, 2);
+  const src = String(d["汇率来源"] || "");
+  if (cn && (!src || GUESS.test(src))) o.todo.push("汇率 " + g(rate) + " 是" + (src ? "估的" : "哪来的没写") + "，按当天的再算一次");
+  const guess = rs.filter(r => GUESS.test(String(r["来源"] ?? ""))).length + (cn && GUESS.test(src) ? 1 : 0);
+  if (guess) v = "试算（" + guess + " 项是估的）：" + v;
+  o.verdict = v;
+  o.print = "不投广告一单剩 " + M(left) + "，利润率 " + fixed(gm * 100, 1) + "%";
+  return o;
+}
+if (typeof module !== "undefined") module.exports = {calc, fixed, comma, g, K};
+</script>
+
+<script>
+const CUP = {"品名": "硅胶折叠水杯", "币种": "美元", "实收售价": 16.9, "汇率_人民币每单位": 7.1, "汇率来源": "用户提供", "带包装重量_公斤": 0.2, "想留的利润": null,
+  "费用": [{"项目": "采购", "怎么收": "每单_人民币", "数": 14, "来源": "用户提供的拿货价"}, {"项目": "头程", "怎么收": "每公斤_人民币", "数": 20, "来源": "用户提供的头程单价"},
+    {"项目": "尾程配送", "怎么收": "每单_当地币", "数": 4.79, "来源": "假设，按选品示例里的数"}, {"项目": "平台佣金", "怎么收": "占售价", "数": 0.06, "来源": "用户提供"},
+    {"项目": "达人佣金", "怎么收": "占售价", "数": 0.15, "来源": "用户提供"}, {"项目": "退货货损", "怎么收": "占售价", "数": 0.08, "来源": "假设，用户说的"}]};
+const BLANK = {"品名": "", "币种": "", "实收售价": null, "汇率_人民币每单位": null, "汇率来源": "", "带包装重量_公斤": null, "想留的利润": null,
+  "费用": [{"项目": "采购", "怎么收": "每单_人民币"}, {"项目": "头程", "怎么收": "每公斤_人民币"}, {"项目": "尾程配送", "怎么收": "每单_当地币"}, {"项目": "平台佣金", "怎么收": "占售价"}, {"项目": "达人佣金", "怎么收": "占售价"}, {"项目": "退货货损", "怎么收": "占售价"}]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const NUMS = ["实收售价", "汇率_人民币每单位", "带包装重量_公斤", "想留的利润"], TEXTS = ["品名", "币种", "汇率来源"];
+
+function num(s, ratio) {
+  s = String(s ?? "").replace(/[,，\s]/g, "");
+  if (!s) return null;
+  let pct = false;
+  if (ratio && /[%％]$/.test(s)) { pct = true; s = s.slice(0, -1); }
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return pct ? Number(s) / 100 : Number(s);
+}
+function feeRow(r) {
+  const div = document.createElement("div");
+  div.className = "fee";
+  div.innerHTML = '<input class="n" placeholder="项目，例如 采购"><select class="k">' + KINDS.map(k => "<option>" + k + "</option>").join("") +
+    '</select><input class="v" inputmode="decimal" placeholder="缺"><input class="s" placeholder="哪来的，例如 1688 报价 12-10"><button class="x" title="删掉这一行">×</button>';
+  div.querySelector(".n").value = r["项目"] ?? "";
+  div.querySelector(".k").value = KINDS.includes(r["怎么收"]) ? r["怎么收"] : "占售价";
+  div.querySelector(".v").value = isNum(r["数"]) ? String(r["数"]) : "";
+  div.querySelector(".s").value = r["来源"] ?? "";
+  div.querySelector(".x").onclick = () => { div.remove(); draw(); };
+  $("fees").appendChild(div);
+}
+function fill(d) {
+  for (const k of TEXTS) $(k).value = d[k] ?? "";
+  for (const k of NUMS) $(k).value = isNum(d[k]) ? String(d[k]) : "";
+  $("fees").innerHTML = "";
+  d["费用"].forEach(feeRow);
+  draw();
+}
+function read() {
+  const d = {}, odd = [];
+  for (const k of TEXTS) d[k] = $(k).value.trim();
+  for (const k of NUMS) {
+    const x = num($(k).value);
+    d[k] = isNum(x) ? x : null;
+    if (Number.isNaN(x)) odd.push(k);
+  }
+  d["费用"] = [...$("fees").querySelectorAll(".fee")].map(div => {
+    const how = div.querySelector(".k").value, x = num(div.querySelector(".v").value, how === "占售价" || how === "占采购");
+    if (Number.isNaN(x)) odd.push(div.querySelector(".n").value || "某一行");
+    return {"项目": div.querySelector(".n").value.trim(), "怎么收": how, "数": isNum(x) ? x : null, "来源": div.querySelector(".s").value.trim()};
+  });
+  return [d, odd];
+}
+function mark() {
+  for (const k of NUMS.slice(0, 1)) $(k).classList.toggle("miss", !$(k).value.trim());
+  $("fees").querySelectorAll(".fee .v").forEach(i => i.classList.toggle("miss", !i.value.trim()));
+}
+const box = (html, cls) => '<div class="box ' + (cls || "") + '">' + html + "</div>";
+const table = (head, rows) => '<div class="scroll"><table><tr>' + head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr>" + rows.map(r => "<tr>" + r.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</table></div>";
+
+function draw() {
+  mark();
+  const [d, odd] = read(), o = calc(d);
+  const done = !o.stop && !o.miss.length && !o.bad.length;
+  let h = "";
+  if (odd.length) h += box("这几格看不懂，只能填数字：" + esc(odd.join("、")), "warn");
+  if (o.stop) h += box(esc(o.stop), "warn");
+  else if (o.miss.length) h += box('<span class="lead">缺 ' + o.miss.length + " 格，不算。缺的不能当 0</span><br>" + o.miss.map(x => "□ 补上：" + esc(x)).join("<br>"), "warn");
+  else if (o.bad.length) h += box('<span class="lead">先改掉这几处</span><br>' + o.bad.map(esc).join("<br>"), "warn");
+  if (!done) {
+    $("out").innerHTML = h;
+    $("back").innerHTML = $("patent").innerHTML = $("where").innerHTML = '<span class="mute">上面的数齐了才算。</span>';
+    return;
+  }
+  const t = o.text, M = o.M, P = M(o.P), how = o.R ? "汇率 " + g(o.rate) : "";
+  const capWhy = o.R ? "现在进价 " + g(o.buy["数"]) + " + 广告费上限 × " + how + " ÷ (1 + 按采购收的比例 " + g(o.add) + ")" : "现在的采购 + 广告费上限 ÷ (1 + 按采购收的比例 " + g(o.add) + ")";
+  const line = (a, b, f) => [a, '<span class="num">' + b + "</span>", f];
+  h += box('<span class="lead">' + esc(o.verdict) + "</span>" + (o.todo.length ? "<br>" + o.todo.map(x => "□ " + esc(x)).join("<br>") : ""));
+  h += table(["算什么", "数", "怎么来的"], [
+    line("不投广告，一单剩", "<b class='big'>" + esc(t["不投广告，一单剩"]) + "</b>", '售价减掉下面所有费用<div class="f">= ' + P + " − " + M(o.total) + "</div>"),
+    line("不投广告的利润率", esc(t["不投广告的利润率"]), '剩的 ÷ 售价，也叫广告前毛利率<div class="f">= ' + M(o.left) + " ÷ " + P + "</div>"),
+    line("想留的利润", esc(t["想留的利润"]), esc(o.goalHow)),
+    line("<b>一单最多花多少广告费</b>", "<b class='big'>" + esc(t["一单最多花多少广告费"]) + "</b>", '一单剩的 减 想留的<div class="f">= ' + M(o.left) + " − " + M(o.goal) + "</div>"),
+    line("保本 ROI", esc(t["保本 ROI"]), '1 ÷ 不投广告的利润率<div class="f">= 1 ÷ ' + esc(t["不投广告的利润率"]) + "</div>"),
+    line("留够利润，ROI 至少要到", esc(t["留够利润，ROI 至少要到"]), '售价 ÷ 最多能花的广告费。后台的目标 ROI 往这个数上设<div class="f">= ' + P + " ÷ " + esc(t["一单最多花多少广告费"]) + "</div>"),
+    line("进价最高", esc(t["进价最高"]), '一分广告不投，还能留住想留的利润<div class="f">= ' + esc(capWhy) + "</div>")
+  ]);
+  $("out").innerHTML = h;
+
+  const m = num($("目标净利率").value);
+  if (!isNum(m)) $("back").innerHTML = '<span class="mute">先填想留百分之几，例如 15。</span>';
+  else {
+    const want = o.P * (m / 100), c = o.capFor(want), gap = o.left - want, pm = gap >= 0 ? " + " : " − ", abs = M(Math.abs(gap));
+    $("back").innerHTML = '<b class="big">' + esc(o.capText(c)) + "</b>" +
+      '<div class="f">想留 = 售价 × ' + g(m) + "% = " + M(want) + "；不投广告一单剩 " + M(o.left) + (gap >= 0 ? "，多出 " + abs + " 能让给进价" : "，还差 " + abs + "，进价要往下压") + "<br>= " +
+      esc(o.R ? "现在进价 " + g(o.buy["数"]) + pm + abs + " × " + how + " ÷ (1 + " + g(o.add) + ")" : "现在的采购" + pm + abs + " ÷ (1 + " + g(o.add) + ")") + "。和上面「进价最高」同一个算法，只是想留的利润换成你填的比例</div>";
+  }
+
+  const on = $("专利").checked, th = on ? K["有风险"] : K["无风险"], ok = o.gm >= th;
+  $("patent").innerHTML = (on ? box("有专利风险：毛利门槛从 " + Math.round(K["无风险"] * 100) + "% 提到 " + Math.round(K["有风险"] * 100) + "%。这是经验值，不是官方规定。先用「专利与侵权查询」把证据查清，再定拿不拿货。", "warn") : '<p class="mute">没专利风险按 ' + Math.round(K["无风险"] * 100) + "%。还没查过专利的，先打开上面的开关，按 " + Math.round(K["有风险"] * 100) + "% 算。</p>") +
+    table(["算什么", "数", "怎么来的"], [
+      ["毛利门槛", '<span class="num">' + Math.round(th * 100) + "%</span>", on ? "有专利风险，或者还没查完" : "没专利风险"],
+      ["广告前毛利率", '<span class="num">' + esc(o.text["不投广告的利润率"]) + "</span> " + (ok ? '<span class="tag ok">过线</span>' : '<span class="tag no">不够</span>'), ok ? "比门槛高" : "差 " + fixed((th - o.gm) * 100, 1) + " 个点"],
+      ["要到门槛，进价最多", '<span class="num">' + esc(o.capText(o.capFor(o.P * th))) + "</span>", '想留的利润按售价 × ' + Math.round(th * 100) + '% 算，同上面的倒推<div class="f">售价 × ' + Math.round(th * 100) + "% = " + M(o.P * th) + "</div>"]
+    ]);
+
+  $("where").innerHTML = table(["项目", "一单多少（" + o.cur + "）", "占售价", "它涨两成，一单少赚", "怎么收", "来源"], o.rows.map(r => r.map(esc)));
+}
+
+document.addEventListener("input", e => { if (e.target.closest("main")) draw(); });
+document.addEventListener("change", e => { if (e.target.closest("main")) draw(); });
+$("add").onclick = () => { feeRow({"项目": "", "怎么收": "每单_当地币"}); draw(); };
+$("reset").onclick = () => fill(CUP);
+$("clear").onclick = () => fill(BLANK);
+fill(CUP);
+</script>
+</body>
+</html>

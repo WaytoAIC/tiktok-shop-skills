@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""小技能的检查脚本，16 个技能共用。只用 Python 自带的库，不联网，不花钱。
+"""小技能的检查脚本，17 个技能共用。只用 Python 自带的库，不联网，不花钱。
 
   python 小技能/kit.py <技能> <名字>          读 结果/<名字>/<技能>.json，检查、计算、出网页
   python 小技能/kit.py 截图 <名字> <视频>     发片前体检用：抽帧、量尺寸
-  python 小技能/kit.py list                   列出 16 个技能
+  python 小技能/kit.py list                   列出 17 个技能
 """
 import csv, io, json, re, sys, struct
 from pathlib import Path
@@ -20,7 +20,7 @@ except ImportError:
     sys.exit(2)
 from shangpin import E_, Raw, flat, number_ok, numbers, read, stop, table, tag
 
-S.COLOR.update({"优先": "ok", "留": "ok", "先试": "ok", "过线": "ok", "合格": "ok", "没看到": "wait", "看不出": "wait", "要问": "wait", "补证据": "wait", "待选": "wait", "改": "no", "砍": "no", "必须转人": "no", "看到了": "no", "不合格": "no", "人看过再发": "ok"})
+S.COLOR.update({"优先": "ok", "留": "ok", "先试": "ok", "过线": "ok", "合格": "ok", "没看到": "wait", "看不出": "wait", "要问": "wait", "补证据": "wait", "待选": "wait", "改": "no", "砍": "no", "必须转人": "no", "看到了": "no", "不合格": "no", "人看过再发": "ok", "补证": "wait", "放弃": "no", "可做": "ok", "打开看了": "ok", "没打开，要人去点": "wait", "有": "no", "没查完": "wait", "没查到": "wait"})
 CJK = re.compile(r"[㐀-鿿]")
 
 
@@ -347,6 +347,171 @@ def qinquan(j):
     j.todo += ["先停：%s。%s" % (r["类别"], r["看到什么"]) for r in hit] + ["去查 %s：%s" % (r["类别"], r["去查什么词"]) for r in rs if r.get("结果") == "看不出"]
     j.unseen = ["这是看图看字的初筛，没有进任何数据库查。「没看到」不等于没有。", "外观专利看图认不出来，卖得好、长得特别的款一定要自己查。", "拿不准的，问专业的知识产权律师。"]
     j.finish("侵权禁售初筛 · " + str(j.d.get("品名")), "八类里：看到了 %d，看不出 %d，没看到 %d" % tuple(sum(r.get("结果") == x for r in rs) for x in ("看到了", "看不出", "没看到")), "有「看到了」的，查清楚以前不拿货。要不要继续，你定。")
+
+
+def host(u):
+    h = re.sub(r"^[a-z]+://", "", str(u or "").strip().lower()).split("/")[0].split("?")[0].split("#")[0]
+    return h[4:] if h.startswith("www.") else h
+
+
+def zhuanli(j):
+    k, kinds, d = K("专利查询"), K("侵权禁售八类"), j.d
+    j.fields("品名", "站点", "类目", "外观要点")
+    pics = d.get("图") or []
+    pics = [pics] if isinstance(pics, str) else pics
+    if not pics:
+        stop("没有商品图。外观专利要拿图比，只看文字查不了。先找用户要一张图（自己的、供应商的都行），存进 结果/<名字>/ 再跑")
+    site = d.get("站点")
+    if site not in k["站点"]:
+        j.bad.append("「站点」只能是 " + " / ".join(k["站点"]))
+    libs = {n: x for n, x in k["库"].items() if x["站点"] == "全部" or site in x["站点"]}
+    imgs = []
+    for i, p in enumerate(pics, 1):
+        if j.path(p) and j.path(p).is_file():
+            imgs.append(picture(j, p, "图 %d" % i, least=300))
+        else:
+            j.bad.append("找不到图「%s」：把图存进 结果/<名字>/，这里写文件名" % p)
+    NO = r"(不会|没有|并无|无|不存在|不)侵权|(没有|不存在|无)(相关)?(专利|商标)(?![号书])|可以(卖|上架|放心)|放心(卖|做)|安全|没有风险|无风险"
+
+    # 第 1 步：粗筛，只当线索
+    rs = j.rows("粗筛", {"类别": list(kinds), "结果": ["看到了", "看不出", "没看到"], "为什么可能有风险": str}, 8, 16)
+    for c in kinds:
+        if c not in [r.get("类别") for r in rs]:
+            j.bad.append("粗筛少了一类：" + c)
+    for r in rs:
+        if re.search(NO, str(r.get("为什么可能有风险"))):
+            j.bad.append("粗筛「%s」不许下「没风险」的结论，只写看到什么、为什么可能有事" % r.get("类别"))
+
+    # 第 2 步：免费的官方库，没打开的不许写命中
+    want = ["外观专利", "功能专利", "商标"]
+    qs = j.rows("检索", {"查什么": want, "库": list(k["库"]), "检索式": str, "链接": str, "打开了没": ["打开看了", "没打开，要人去点"]}, 3, 20)
+    for w in want:
+        if w not in [q.get("查什么") for q in qs]:
+            j.bad.append("少查了：" + w)
+    gov = ("gov.vn", "go.th", "gov.my", "go.id", "gov.ph", "gov.sg")
+    hits, shut = [], []
+    for i, q in enumerate(qs, 1):
+        w, lib = "检索第 %d 行" % i, k["库"].get(q.get("库"))
+        if lib:
+            if q["库"] not in libs:
+                j.bad.append("%s：%s 不是查%s的库，换成：%s" % (w, q["库"], site, "、".join(n for n, x in libs.items() if q.get("查什么") in x["查"])))
+            if q.get("查什么") in want and q["查什么"] not in lib["查"]:
+                j.bad.append("%s：%s 查不了%s" % (w, q["库"], q["查什么"]))
+            if host(q.get("链接")) != host(lib["网址"]):
+                j.bad.append("%s 的链接不是 %s 的官方网址（%s）。别的网站查到的不算" % (w, q["库"], lib["网址"]))
+        got = q.get("命中") or []
+        if not isinstance(got, list):
+            j.bad.append(w + " 的「命中」要写成 [ ]，没有就写 []")
+            got = []
+        if q.get("打开了没") != "打开看了":
+            shut.append(q)
+            if got:
+                j.bad.append("%s 没打开库，却写了命中（%s）。没亲眼看到的号一个都不许写" % (w, "、".join(str(h.get("号") if isinstance(h, dict) else h) for h in got)))
+            continue
+        if not numbers(q.get("日期")):
+            j.bad.append(w + " 写了打开看了，要写哪天查的")
+        base = host(lib["网址"]) if lib else ""
+        base = base if base.count(".") < 2 or base.split(".", 1)[1] in gov else base.split(".", 1)[1]
+        for h in got:
+            if not isinstance(h, dict):
+                j.bad.append(w + " 的命中要写成 {\"号\":…, \"名称\":…, \"相似点\":…, \"链接\":…}")
+                continue
+            for c in ("号", "名称", "相似点", "链接"):
+                if not str(h.get(c) or "").strip():
+                    j.bad.append("%s 的命中「%s」没写「%s」" % (w, h.get("号") or h.get("名称"), c))
+            n = re.sub(r"\D", "", str(h.get("号") or ""))
+            if len(n) < 4 or n not in re.sub(r"\D", "", str(h.get("链接") or "")):
+                j.bad.append("%s：命中的号「%s」和链接对不上。号照库里抄，链接要能打开这一条" % (w, h.get("号")))
+            elif base and not (host(h["链接"]) == base or host(h["链接"]).endswith("." + base)):
+                j.bad.append("%s：命中的链接不在 %s 的网站上" % (w, q["库"]))
+            hits.append(dict(h, 库=q.get("库"), 查什么=q.get("查什么"), 日期=q.get("日期")))
+
+    # 第 3 步：付费库，可以没有
+    pay = d.get("付费比对") or {"用了没": "没用"}
+    pay = pay if isinstance(pay, dict) else {"用了没": pay}
+    used = pay.get("用了没") == "用了"
+    if pay.get("用了没") not in ("用了", "没用"):
+        j.bad.append("「付费比对」的「用了没」只能是 用了 / 没用；没有付费库就写 没用")
+    if used:
+        for c in ("用的什么", "日期", "结果"):
+            if not str(pay.get(c) or "").strip():
+                j.bad.append("付费比对用了，没写「%s」" % c)
+        if pay.get("看到相近的") not in ("有", "没有"):
+            j.bad.append("付费比对用了，「看到相近的」只能是 有 / 没有")
+    m = re.search(r"\b(?:sk|pk|ak|key|token)[-_][A-Za-z0-9]{12,}|\b[A-Za-z0-9]{32,}\b", json.dumps(d, ensure_ascii=False))
+    if m:
+        j.bad.append("「%s…」像是一把 key。key 只放在环境变量里（例如 TROHUB_API_KEY），不写进任何文件" % m.group()[:4])
+
+    # 第 4 步：结论
+    ip = [r for r in rs if r.get("类别") in ("别人的牌子", "卡通影视名人", "外观专利", "功能专利")]
+    near = bool(hits) or (used and pay.get("看到相近的") == "有")
+    seen = [r["类别"] for r in ip if r.get("结果") == "看到了"]
+    risk = "有" if near or seen else "没查完" if shut else "没查到"
+    line = k["毛利门槛"]["无风险" if risk == "没查到" else "有风险"]
+    end, why, pro, gm = d.get("结论"), d.get("依据"), d.get("交给专业的人"), d.get("广告前毛利率")
+    if end not in ("可做", "补证", "放弃"):
+        j.bad.append("「结论」只能是 可做 / 补证 / 放弃")
+    if not isinstance(why, list) or not why:
+        j.bad.append("「依据」要写成 [ ]，一条一句：查了什么、看到什么")
+        why = []
+    if re.search(NO, " ".join(map(str, why))):
+        j.bad.append("依据里不许下「不侵权」「没有专利」这种结论，只写查了什么、看到什么")
+    if not isinstance(pro, list) or not pro:
+        j.bad.append("「交给专业的人」至少写一条")
+        pro = []
+    if gm is not None and (not isinstance(gm, (int, float)) or isinstance(gm, bool) or not -1 < gm < 1):
+        j.bad.append("「广告前毛利率」是比例，27.7% 写 0.277；没算过就写 null")
+        gm = None
+    if end == "可做":
+        if shut:
+            j.bad.append("还有 %d 个库没打开，结论不能是「可做」，先写「补证」" % len(shut))
+        if near:
+            j.bad.append("查到了相近的号，AI 不能判可做。写「补证」，把号交给专业代理人看")
+        if seen:
+            j.bad.append("粗筛看到了%s，结论不能是「可做」" % "、".join(seen))
+        if gm is not None and gm < line:
+            j.bad.append("广告前毛利率 %.1f%% 不到门槛 %d%%，结论不能是「可做」" % (gm * 100, round(line * 100)))
+    pct = "%d%%" % round(line * 100)
+    money = "跑「算一单」，看「不投广告的利润率」够不够 %s；或者打开 算一单/计算器.html，打开「专利风险」开关" % pct if gm is None else "广告前毛利率 %.1f%% 不到门槛 %s：要么提价，要么压进价，在「算一单」里看「进价最高」" % (gm * 100, pct) if gm < line else ""
+
+    # 网页
+    link = lambda u, t="打开": Raw('<a href="%s" target="_blank">%s</a>' % (E_(u), E_(t))) if str(u).startswith(("http://", "https://")) else str(u or "")
+    j.h("商品图", "<div class='box'>%s<br>外观要点：%s<br>站点：%s　类目：%s</div>" % ("　".join(imgs), E_(d.get("外观要点")), E_(site), E_(d.get("类目"))))
+    rs.sort(key=lambda r: ["看到了", "看不出", "没看到"].index(r["结果"]) if r.get("结果") in ("看到了", "看不出", "没看到") else 3)
+    j.h("第 1 步　粗筛（只当线索）", table(["类别", "结果", "为什么可能有风险"], [[r.get("类别"), Raw(tag(r.get("结果"))), r.get("为什么可能有风险")] for r in rs]))
+    j.h("第 2 步　去哪查（%s，免费的官方库）" % site, table(["库", "查什么", "网址"], [[n, "、".join(x["查"]), link(x["网址"], x["网址"])] for n, x in libs.items()]) + "<p class='mute'>%s</p>" % E_(k["库的说明"]))
+    cell = lambda q: Raw("<br><br>".join("<b>%s</b> %s<br>像的地方：%s%s<br>%s" % (E_(h.get("号")), E_(h.get("名称")), E_(h.get("相似点")), "<br>不同的地方：" + E_(h["不同点"]) if h.get("不同点") else "", link(h.get("链接"))) for h in q.get("命中") or [] if isinstance(h, dict)) or ("没看到相近的" if q.get("打开了没") == "打开看了" else "—"))
+    j.h("证据表", table(["查什么", "库", "检索式（贴进搜索框）", "链接", "打开了没", "命中"], [[q.get("查什么"), q.get("库"), q.get("检索式"), link(q.get("链接")), Raw(tag(q.get("打开了没")) + ("<br>" + E_(q.get("日期")) if q.get("日期") else "")), cell(q)] for q in qs]))
+    skip = "跳过：%s。没有付费库不算错，第 2 步的免费库照样要查" % (pay.get("为什么") or "没有付费库")
+    j.h("第 3 步　付费库拿图比对（可选）", "<div class='box'>%s</div>" % ("用的：%s（%s）<br>看到相近的：%s<br>%s" % tuple(E_(pay.get(c)) for c in ("用的什么", "日期", "看到相近的", "结果")) if used else E_(skip)))
+    if not used:
+        print("第 3 步" + skip)
+    say = {"有": "有：查到了相近的号，或者粗筛看到了别人的牌子、形象", "没查完": "没查完：还有库没打开，先按有风险算", "没查到": "没查到：三样都查了，没看到相近的。不等于没有"}[risk]
+    j.h("第 4 步　结论", table(["算什么", "结果", "怎么来的"], [["结论", Raw(tag(end)), "AI 起草，你定"], ["专利风险", Raw(tag(risk)), say], [Raw("<b>毛利门槛</b>"), Raw("<b>%s</b>" % pct), "没专利风险 %d%%，有风险（或没查完）%d%%。经验值，不是官方规定" % (round(k["毛利门槛"]["无风险"] * 100), round(k["毛利门槛"]["有风险"] * 100))], ["广告前毛利率", "没填" if gm is None else Raw("%.1f%% %s" % (gm * 100, tag("过线" if gm >= line else "不合格"))), "算一单的「不投广告的利润率」"]])
+        + "<div class='box'><b>依据</b><br>%s</div>" % "<br>".join(E_("· " + str(x)) for x in why))
+    ask_sup = k["问供应商"] + [x for x in d.get("问供应商") or [] if x not in k["问供应商"]]
+    j.h("问 1688 供应商（要书面回复，截图存好）", "<div class='box'>%s</div>" % "<br>".join("□ " + E_(x) for x in ask_sup))
+    j.h("交给专业的人", "<div class='box'>%s</div>" % "<br>".join("□ " + E_(x) for x in pro))
+    j.todo += ["去点开 %s，搜「%s」：%s" % (q.get("库"), q.get("检索式"), q.get("链接")) for q in shut]
+    j.todo += ["把 %s（%s，%s）和商品图一起发给专业代理人，问会不会落进保护范围" % (h.get("号"), h.get("库"), h.get("查什么")) for h in hits]
+    j.todo += ["问供应商上面 %d 个问题，要书面回复" % len(ask_sup)] + ([money] if money else [])
+    j.unseen = ["这不是法律意见。AI 只有历史知识，专利每个月都在更新，这里的结论只当线索。要拿货、要备大货，找专业的知识产权代理人。", "还没公开的申请，免费库查不到（美国的外观专利要等授权才公开）。「没查到」不等于没有。", "版权（别人的图、包装上的画）和照抄别人商品页，这里没查。"]
+
+    md = j.dir / "专利.md"
+    if j.bad:
+        if md.exists():
+            md.unlink()
+    else:
+        c = lambda s: re.sub(r"\s*\n\s*", "<br>", str(s if s is not None else "")).replace("|", "\\|")
+        out = ["# 专利与侵权查询 · %s" % d.get("品名"), "", "站点：%s　类目：%s" % (site, d.get("类目")), "", "外观要点：%s" % d.get("外观要点"), "",
+               "**结论：%s**　专利风险：%s　毛利门槛：%s" % (end, risk, pct), "", "## 证据表", "", "| 查什么 | 库 | 检索式 | 链接 | 打开了没 | 命中 |", "|---|---|---|---|---|---|"]
+        out += ["| %s |" % " | ".join(c(x) for x in (q["查什么"], q["库"], q["检索式"], q["链接"], q["打开了没"] + (" " + str(q["日期"]) if q.get("日期") else ""), "；".join("%s %s（像：%s）%s" % (h["号"], h["名称"], h["相似点"], h["链接"]) for h in q.get("命中") or []) or ("没看到相近的" if q["打开了没"] == "打开看了" else "—"))) for q in qs]
+        out += ["", "## 付费库比对", "", ("%s，%s：%s（看到相近的：%s）" % (pay["用的什么"], pay["日期"], pay["结果"], pay["看到相近的"])) if used else skip, "", "## 依据", ""] + ["- " + str(x) for x in why]
+        out += ["", "## 要问供应商", ""] + ["- " + x for x in ask_sup] + ["", "## 要交给专业的人", ""] + ["- " + str(x) for x in pro] + ["", "> " + j.unseen[0], ""]
+        md.write_text("\n".join(out), encoding="utf-8")
+        print("转给代理人的：%s" % md)
+    j.finish("专利与侵权查询 · " + str(d.get("品名")), "结论：%s。专利风险：%s。毛利门槛按 %s。检索 %d 行，%d 行要你去点开，命中 %d 条" % (end, risk, pct, len(qs), len(shut), len(hits)),
+             {"放弃": "AI 建议放弃。你同意就换品；不同意，把命中的号交给专业代理人再定。", "可做": "三样都查了，没看到相近的。拿不拿货你定；要备大货，先请代理人看一眼。"}.get(end, "先把「要先办的事」做完：没打开的库去点开，供应商的问题要到书面回复，有命中的交给专业代理人。做完再定拿不拿货。"))
 
 
 def suanyidan(j):
@@ -837,7 +1002,7 @@ def daren(j):
     j.finish("达人回信 · " + str(j.d["品名"]), "%d 封草稿，都没发" % len(rs), "；".join(str(r["要你定的"]) for r in rs if r.get("要你定的")) or "草稿顺不顺，顺了你自己发。")
 
 
-SKILLS = {"找品": ("手上资源找品", zhaopin), "微改良": ("微改良方案", weigailiang), "竞品": ("竞品一页拆解", jingpin), "询价": ("1688询价比价", xunjia), "验货": ("拿样验货单", yanhuo), "初筛": ("侵权禁售初筛", qinquan), "算账": ("算一单", suanyidan), "亏损线": ("起步亏损线", kuisun),
+SKILLS = {"找品": ("手上资源找品", zhaopin), "微改良": ("微改良方案", weigailiang), "竞品": ("竞品一页拆解", jingpin), "询价": ("1688询价比价", xunjia), "验货": ("拿样验货单", yanhuo), "初筛": ("侵权禁售初筛", qinquan), "专利": ("专利与侵权查询", zhuanli), "算账": ("算一单", suanyidan), "亏损线": ("起步亏损线", kuisun),
           "商品图": ("商品图", shangpintu), "轮播": ("图文轮播", lunbo), "开头": ("换五个开头", kaitou), "体检": ("发片前体检", tijian), "多语": ("多语言改写", duoyu), "直播": ("直播提词卡", zhibo), "客服": ("客服差评回复", kefu), "达人": ("达人首信回信", daren)}
 
 

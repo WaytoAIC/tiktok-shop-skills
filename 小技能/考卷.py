@@ -107,6 +107,35 @@ def main():
     q = {"品名": "x", "看了什么": "图", "检查": [{"类别": c, "结果": "没看到", "看到什么": "正面、背面都看过", "去查什么词": "bath mat"} for c in kit.K("侵权禁售八类")]}
     check("初筛", q, [("少一类", lambda d: d["检查"].pop(), "少查了一类"), ("下没风险的结论", lambda d: d["检查"][0].update(看到什么="没有侵权风险"), "不许下")])
 
+    gp = "https://patents.google.com/?q=bath+mat"
+    look = lambda what, lib, url, **k: dict({"查什么": what, "库": lib, "检索式": "bath mat", "链接": url, "打开了没": "没打开，要人去点", "日期": "", "命中": []}, **k)
+    zl = {"品名": "地垫", "站点": "美国", "类目": "浴室地垫", "图": ["图.png"], "外观要点": "灰色长方形，浅灰宽边", "粗筛": [{"类别": c, "结果": "看不出", "为什么可能有风险": "看图判断不了"} for c in kit.K("侵权禁售八类")],
+          "检索": [look("外观专利", "Google Patents", gp), look("功能专利", "Google Patents", gp), look("商标", "USPTO 商标检索", "https://tmsearch.uspto.gov/")], "结论": "补证", "依据": ["库还没打开"], "交给专业的人": ["查到相近的发给代理人"]}
+    hit = {"号": "US D912,345 S", "名称": "Bath mat", "相似点": "宽边", "链接": "https://patents.google.com/patent/USD912345S/en"}
+    opened = lambda d: [x.update(打开了没="打开看了", 日期="2026-12-12") for x in d["检索"]]
+    pic = {"图.png": png(1000, 1000)}
+    check("专利", zl, [("没给图", lambda d: d.update(图=[]), "没有商品图"), ("没打开库却写了命中（编专利号）", lambda d: d["检索"][0].update(命中=[hit]), "没亲眼看到"),
+                      ("号和链接对不上", lambda d: (opened(d), d["检索"][0].update(命中=[dict(hit, 号="US D999,999 S")])), "对不上"), ("链接不是官方库", lambda d: d["检索"][0].update(链接="https://example.com/?q=bath+mat"), "官方网址"),
+                      ("少查商标", lambda d: d["检索"].pop(), "少查了：商标"), ("美国站用了越南的库", lambda d: d["检索"][2].update(库="越南知识产权局", 链接="https://ipvietnam.gov.vn/"), "不是查美国的库"),
+                      ("没查完就说可做", lambda d: d.update(结论="可做"), "不能是「可做」"), ("依据里说不侵权", lambda d: d.update(依据=["这个款不会侵权"]), "不许下"),
+                      ("把 key 写进文件", lambda d: d.update(付费比对={"用了没": "用了", "用的什么": "TROHUB", "日期": "2026-12-12", "结果": "x", "看到相近的": "没有", "key": "sk-" + "a1B2c3D4" * 4}), "像是一把 key")], pic, "毛利门槛按 60%")
+    code, out, _p = run("专利", change(zl, lambda d: d.update(付费比对={"用了没": "没用", "为什么": "没有 TROHUB_API_KEY"})), pic)
+    ask("专利：没有付费库的 key，跳过第 3 步，不报错", code == 0 and "第 3 步跳过" in out, out)
+    code, out, _p = run("专利", change(zl, lambda d: (opened(d), d["检索"][0].update(命中=[hit]))), pic)
+    ask("专利：查到相近的号，按有风险，毛利门槛 60%", code == 0 and "专利风险：有" in out and "毛利门槛按 60%" in out, out)
+    md = TMP / "结果" / "测" / "专利.md"
+    if md.exists():
+        md.unlink()
+    code, out, _p = run("专利", change(zl, lambda d: (opened(d), d.update(结论="可做", 广告前毛利率=0.45))), pic)
+    ask("专利：三样都查了没看到，门槛回到 40%，可做，出转给代理人的 md", code == 0 and "毛利门槛按 40%" in out and md.is_file(), out)
+    code, out, _p = run("专利", change(zl, lambda d: (opened(d), d.update(结论="可做", 广告前毛利率=0.30))), pic)
+    ask("专利：毛利不到门槛，不许写可做", code != 0 and "不到门槛 40%" in out, out)
+    calc = (HERE / "算一单" / "计算器.html").read_text(encoding="utf-8")
+    want = kit.K("专利查询")["毛利门槛"]
+    got = re.search(r"const K = (\{.*?\});", calc)
+    got = json.loads(got.group(1)) if got else {}
+    ask("计算器：目标净利率和专利毛利门槛，跟 口径.json 一样", got == {"目标净利率": kit.K("算一单")["目标净利率"], "无风险": want["无风险"], "有风险": want["有风险"]}, got)
+
     fee = lambda n, how, x, s="表": {"项目": n, "怎么收": how, "数": x, "来源": s}
     vn = {"品名": "越南实单", "币种": "越南盾", "实收售价": 174242, "想留的利润": 20000, "费用": [fee("平台佣金和各项扣费", "每单_当地币", 61667), fee("采购和账单外成本", "每单_当地币", 70000), fee("尾程配送", "每单_当地币", 0, "账单列示为零"), fee("退货", "占售价", 0, "本单没有退货")]}
     check("算账", vn, [("比例写成 6", lambda d: d["费用"].append(fee("达人佣金", "占售价", 6)), "6% 写 0.06"), ("把广告写进费用", lambda d: d["费用"].append(fee("广告", "占售价", 0.1)), "广告费不要写"), ("少了退货", lambda d: d["费用"].pop(), "少了「退货」"), ("没写尾程谁出", lambda d: d["费用"].pop(2), "尾程配送")], expect="22,575")
@@ -162,7 +191,7 @@ def main():
         tj = {"片子是谁的": "没说", "屏幕上的字": "", "配文": "", "口播": "", "检查": [{"查什么": x, "结果": "过", "第几秒": "1 秒", "看到什么": "红", "怎么改": ""} for x in names]}
         check("体检", tj, [("少查一条", lambda d: d["检查"].pop(), "少查了"), ("秒数超过片长", lambda d: d["检查"][0].update(第几秒="40 秒"), "超过片长"), ("要改没写怎么改", lambda d: d["检查"][0].update(结果="改"), "怎么改")], expect="有 1 处建议改")
     else:
-        print("略  这台电脑没有 FFmpeg，「发片前体检」没考。其他 15 个不受影响")
+        print("略  这台电脑没有 FFmpeg，「发片前体检」没考。其他 16 个不受影响")
 
 
 try:
