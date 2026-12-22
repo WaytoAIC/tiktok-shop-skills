@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.3.2 - 2026-12-22
 
 - 「tiktok-data-channels」的紫鸟部分改用 `ziniao-cli`（1.3 或以上），并写明先建任务会话、每条命令带 `--session`。旧命令 `zn-open-eco` 已被紫鸟官方并入，升级后就没有了。
 - The Ziniao part of tiktok-data-channels now uses `ziniao-cli` 1.3 or later with task sessions. The old `zn-open-eco` command was merged into it.
