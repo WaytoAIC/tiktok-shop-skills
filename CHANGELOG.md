@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 「tiktok-data-channels」的紫鸟部分改用 `ziniao-cli`（1.3 或以上），并写明先建任务会话、每条命令带 `--session`。旧命令 `zn-open-eco` 已被紫鸟官方并入，升级后就没有了。
+- The Ziniao part of tiktok-data-channels now uses `ziniao-cli` 1.3 or later with task sessions. The old `zn-open-eco` command was merged into it.
+
 ## v0.3.1 - 2026-12-12
 
 - 「算一单」和计算器：四舍五入成 0 的金额不再显示「-0」「-0.00」，两边显示一致（Python 3.12 上自动对数没过）。

@@ -1,6 +1,6 @@
 ---
 name: tiktok-data-channels
-description: 取 TikTok / TikTok Shop 数据或操作自己的 TikTok 店铺时使用。覆盖三条命令行通道：紫鸟 zn-open-eco（自己店的订单、商品、流量、结算、官方热销榜、上架改价发货）、FastMoss（选品、竞品、商品评论、带货视频、达人、广告估算）、TikHub（原视频、字幕、视频评论、选题热点）。触发：TikTok 选品、爆款、竞品、差评、带货视频、达人、ROAS、店铺日报、TK 订单、TK 上架。不用于亚马逊、Temu、Shopee。
+description: 取 TikTok / TikTok Shop 数据或操作自己的 TikTok 店铺时使用。覆盖三条命令行通道：紫鸟 ziniao-cli（自己店的订单、商品、流量、结算、官方热销榜、上架改价发货）、FastMoss（选品、竞品、商品评论、带货视频、达人、广告估算）、TikHub（原视频、字幕、视频评论、选题热点）。触发：TikTok 选品、爆款、竞品、差评、带货视频、达人、ROAS、店铺日报、TK 订单、TK 上架。不用于亚马逊、Temu、Shopee。
 ---
 
 # TikTok 三条数据通道
@@ -58,28 +58,38 @@ description: 取 TikTok / TikTok Shop 数据或操作自己的 TikTok 店铺时�
 | `28001022` | 参数或权限不符 | 读 `message` |
 | `36009009` | 路径不存在 | 回目录查路径，不要猜版本号 |
 | `38011502` | 该国家不支持 | 停止 |
-| `应用禁止当前ip` | 只影响 `ziniao-cli` 的管理命令 | `zn-open-eco` 取数照常用 |
+| `应用禁止当前ip` | 只影响 `account list` 等组织管理命令 | `account stores`、`http` 取数照常用 |
+| `CLI_SESSION_REQUIRED` | 没带任务会话，这次没执行 | 按第 4 节先建会话，带 `--session` 重发 |
 
 ## 4. 紫鸟
 
-前提：已安装 `ziniao-cli` 和 `zn-open-eco`，已存好 API Key。多账号时用 `ZINIAO_CLI_CONFIG_DIR` 指定配置目录，**不要用 `config use` 切默认账号**，会影响同机其他 Agent。
+前提：已安装 `ziniao-cli` 1.3 或以上（旧命令 `zn-open-eco` 已并入它，不要再装），已存好 API Key。多账号时用 `ZINIAO_CLI_CONFIG_DIR` 指定配置目录，**不要用 `config use` 切默认账号**，会影响同机其他 Agent。
+
+先建任务会话。之后每条 `account`、`http` 命令都要带 `--session <会话ID>`，同一任务只建一次，做完执行 `ziniao-cli session end <会话ID>`：
+
+```bash
+ziniao-cli session start --agent <你的宿主> --summary "<任务目标>"
+```
+
+会话 ID 在返回的 `data.cli_session_id`。
 
 第一步，取授权，选店：
 
 ```bash
-zn-open-eco account platform-auths --platform-type tiktok-shop-api
+ziniao-cli account platform-auths --platform-type tiktok-shop-api --session <会话ID>
 ```
 
 - `data[]` 每项是一个授权。`seller_account_id` 就是 `X-Account-Id`。
 - 店铺在 `extend_info.shops[]`：`name`、`region`、`cipher`。`cipher` 就是 `shop_cipher`。
 - `auth_status` 为 1 才能用。多个店都符合而用户没指明，就问，不要默认取第一个。
-- 用户给的可能是紫鸟账号名，和 TikTok 店名（`shops[].name`）不一定相同。先用 `zn-open-eco account stores` 按账号名查到 `store_id`，再看它是否等于某条授权的 `seller_account_id`。不在就是没授权。
+- 用户给的可能是紫鸟账号名，和 TikTok 店名（`shops[].name`）不一定相同。先用 `ziniao-cli account stores --session <会话ID>` 按账号名查到 `store_id`，再看它是否等于某条授权的 `seller_account_id`。不在就是没授权。
 - 每个任务重新取一次，不要把 ID 或 `cipher` 写进文件。
 
 第二步，调用。路径不带域名，`--module` 必填：
 
 ```bash
-zn-open-eco http GET /analytics/202511/products/bestselling \
+ziniao-cli http GET /analytics/202511/products/bestselling \
+  --session <会话ID> \
   --module tiktok-shop-api \
   --headers '{"X-Account-Id":"<seller_account_id>"}' \
   --query '{"shop_cipher":"<cipher>","date":"2026-12-07","time_slot":"7D","currency":"USD"}'
@@ -92,7 +102,7 @@ zn-open-eco http GET /analytics/202511/products/bestselling \
 - 参数不确定时查接口文档，不要凭记忆写。一份文档可达 170 KB，**不要直接打印**，用下面的写法只看参数。路径取自目录的 `doc` 字段：
 
 ```bash
-zn-open-eco skills get --path "tiktok-shop-api orders operations get-order-list-202309.json" | python3 -c '
+ziniao-cli apimodels get --path "tiktok-shop-api orders operations get-order-list-202309.json" | python3 -c '
 import sys, json
 op = next(iter(next(iter(json.load(sys.stdin)["paths"].values())).values()))
 print((op.get("description") or "")[:1200])
