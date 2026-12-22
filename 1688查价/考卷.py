@@ -34,6 +34,13 @@ T = [{"Price": "8.6", "PurchaseQuantity": "1-99"}, {"Price": "7.9", "PurchaseQua
 ask("买 100 件取 7.9 那一档", C.tier_price(T, 100) == 7.9)
 ask("买 50 件取 8.6 那一档", C.tier_price(T, 50) == 8.6)
 ask("没找到货就用区间上限估，并说清楚", C.purchase_cost(None, 10, "轻小低客单配件", 1, 7.0)[0] == 14.0 and "没有核对通过" in C.purchase_cost(None, 10, "轻小低客单配件", 1, 7.0)[2][0])
+ASK = "询盘先核一套几件"                                                                          # 下面的价格、件数都是自编的
+r = C.purchase_cost(15, 20, "多件套批量包", 12, 7.0)
+ask("12 件装、单件 ¥15、售价 ¥140：不许把 ¥15 当整套价，用区间上限估，提醒先核一套几件", r[:2] == (39.2, "推算(区间上限·多件套批量包)") and ASK in r[2][0], r)
+r = C.purchase_cost(75, 25, "大件重货", 2, 7.0)
+ask("乘出来超过售价 80%、还在区间里：按乘出来的记，照样提醒", r[:2] == (150, "1688单件×2件装") and ASK in r[2][0], r)
+r = C.purchase_cost(2, 20, "多件套批量包", 12, 7.0)
+ask("乘出来没超过售价 80%：照旧乘件数，不提醒", r == (24, "1688单件×12件装", []), r)
 
 with tempfile.TemporaryDirectory() as tmp:
     C.RUNS, C.key = tmp, lambda: ""
@@ -48,6 +55,10 @@ with tempfile.TemporaryDirectory() as tmp:
     ask("8 条里通过 2、不通过 6，漏判的也算不通过", "通过 2 / 待人核 0 / 不通过 6" in out, out)
     ask("首单价取阶梯价里 100 件那一档", res["结果"][0]["首单档价"] == 7.9, res["结果"][0])
     ask("采购成本按 1688 实价算", res["采购成本"]["采购成本(元)"] == 7.9 and res["采购成本"]["来源"] == "1688实价", res["采购成本"])
+    C.wr(os.path.join(run, "facts.json"), {"X": {"material": "混合", "size_class": "中大件", "powered": False, "fragile": False, "kit": False, "pack_count": 4}})
+    _r, out = quiet(C.cmd_decide, NS(run=run, detail=3, qty=None, price=4.0, fx=7.0))
+    res = C.rd(os.path.join(run, "result.json"))
+    ask("同一家改成 4 件装：成本不许记成一件的价，提醒打印出来、也写进结果", res["采购成本"]["采购成本(元)"] == 14.0 and ASK in out and ASK in res["采购成本"]["说明"][0], res["采购成本"])
     try:
         quiet(C.cmd_search, NS(kw="离线包里没有的词", image=None, name=None, qty=100))
         ask("没有的词会说清楚", False)

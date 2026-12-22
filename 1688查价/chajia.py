@@ -215,15 +215,16 @@ def tier_from_facts(f, category=''):
 
 
 def purchase_cost(pick, price_usd, tier, pack, fx):
+    """一个报价买到几件没核过,多件装一律按单件价×件数算。乘出来再贵也不许反过来猜「这是整套价」、只记一个单价(那样越贵的品越像便宜货);
+    超过售价 80% 时多写一句提醒。算出来占售价出了 [下限×0.5, 上限×1.5] 就改用区间上限,来源写「推算」。"""
     bands = rd(os.path.join(HERE, 'cost_tiers.json'))['tiers']
     rev = price_usd * fx
     lo, hi = bands[tier]['band']
     notes = []
     if pick:
-        cost, src = pick, '1688实价'
-        if pack > 1:
-            whole = pick * pack
-            cost, src = (whole, f'1688单件×{pack}件装') if whole <= rev * 0.8 else (pick, '1688按整套价')
+        cost, src = pick * pack, (f'1688单件×{pack}件装' if pack > 1 else '1688实价')
+        if pack > 1 and cost > rev * 0.8:
+            notes.append(f'一个报价买到几件没核过,按单件¥{pick:g}×{pack}=¥{cost:g}算,超过售价80%;可能是整套价,询盘先核一套几件')
         share = cost / rev if rev else 0
         if lo * 0.5 <= share <= hi * 1.5:
             return round(cost, 2), src, notes
